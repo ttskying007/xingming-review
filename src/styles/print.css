@@ -1,0 +1,558 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * 星命易学命盘分析报告打印样式
+ * 水墨风与现代风双主题，适配浏览器原生 PDF 导出
+ */
+
+@media print {
+  /* 基础重置 */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  @page {
+    size: A4;
+    margin: 18mm 16mm 22mm 16mm;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+    color: #222;
+  }
+
+  /* 分页控制 */
+  .report-cover {
+    page-break-after: always;
+  }
+
+  .report-section {
+    page-break-before: always;
+  }
+
+  .report-section:first-of-type {
+    page-break-before: auto;
+  }
+
+  .report-toc {
+    page-break-after: always;
+  }
+
+  .avoid-break {
+    page-break-inside: avoid;
+  }
+
+  /* 隐藏非打印元素 */
+  .no-print {
+    display: none !important;
+  }
+
+  /* 页脚：页码 + 系统生成 */
+  .page-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 9pt;
+    color: #666;
+    border-top: 1px solid #ccc;
+    padding-top: 6px;
+    margin-top: 10px;
+  }
+
+  .page-footer::after {
+    content: "第 " counter(page) " 页";
+  }
+
+  /* 表格样式 */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 10pt;
+  }
+
+  th,
+  td {
+    border: 1px solid #666;
+    padding: 6px 10px;
+    text-align: left;
+  }
+
+  th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+  }
+
+  /* SVG 图表保留 */
+  svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   水墨风主题（默认打印主题）
+   ═══════════════════════════════════════════════════════════════ */
+.theme-ink {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif CJK SC', serif;
+  color: #222;
+  background: #fff;
+  line-height: 1.8;
+}
+
+.theme-ink .report-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 40px;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.03) 0%, transparent 40%);
+}
+
+.theme-ink .report-cover h1 {
+  font-size: 28pt;
+  font-weight: bold;
+  letter-spacing: 6px;
+  margin-bottom: 60px;
+  border-bottom: 3px double #333;
+  padding-bottom: 20px;
+}
+
+.theme-ink .report-cover .cover-meta {
+  font-size: 13pt;
+  line-height: 2.4;
+  color: #444;
+}
+
+.theme-ink .report-cover .cover-seal {
+  margin-top: 80px;
+  width: 90px;
+  height: 90px;
+  border: 3px solid #8b0000;
+  color: #8b0000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11pt;
+  font-weight: bold;
+  border-radius: 8px;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+}
+
+.theme-ink .section-title {
+  border-bottom: 2px solid #333;
+  font-size: 18pt;
+  padding-bottom: 8px;
+  margin-top: 0;
+  margin-bottom: 18px;
+  color: #111;
+}
+
+.theme-ink .section-subtitle {
+  font-size: 13pt;
+  font-weight: bold;
+  color: #333;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  border-left: 4px solid #555;
+  padding-left: 10px;
+}
+
+.theme-ink .content {
+  font-size: 11pt;
+  line-height: 1.8;
+  color: #222;
+}
+
+.theme-ink .toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12pt;
+}
+
+.theme-ink .toc-list li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dotted #aaa;
+  padding: 8px 0;
+}
+
+.theme-ink .toc-list li span:first-child {
+  flex: 1;
+}
+
+.theme-ink .toc-list li span:last-child {
+  font-family: 'Times New Roman', serif;
+  min-width: 40px;
+  text-align: right;
+}
+
+.theme-ink .tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid #666;
+  border-radius: 3px;
+  font-size: 10pt;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.theme-ink .info-box {
+  border: 1px solid #999;
+  background: #fafafa;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 4px;
+}
+
+.theme-ink .score-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.theme-ink .score-bar-track {
+  flex: 1;
+  height: 10px;
+  background: #eee;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.theme-ink .score-bar-fill {
+  height: 100%;
+  background: #333;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   现代风主题
+   ═══════════════════════════════════════════════════════════════ */
+.theme-modern {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  color: #1f2937;
+  background: #fff;
+  line-height: 1.7;
+}
+
+.theme-modern .report-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+
+.theme-modern .report-cover h1 {
+  font-size: 30pt;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 50px;
+  letter-spacing: 2px;
+}
+
+.theme-modern .report-cover .cover-meta {
+  font-size: 12pt;
+  line-height: 2.2;
+  color: #475569;
+}
+
+.theme-modern .report-cover .cover-badge {
+  margin-top: 70px;
+  padding: 12px 28px;
+  background: #0f172a;
+  color: #fff;
+  font-size: 10pt;
+  border-radius: 999px;
+}
+
+.theme-modern .section-title {
+  font-size: 18pt;
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 3px solid #3b82f6;
+  padding-bottom: 8px;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.theme-modern .section-subtitle {
+  font-size: 13pt;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  padding-left: 10px;
+  border-left: 4px solid #3b82f6;
+}
+
+.theme-modern .content {
+  font-size: 11pt;
+  line-height: 1.7;
+  color: #334155;
+}
+
+.theme-modern .toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 12pt;
+}
+
+.theme-modern .toc-list li {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 0;
+}
+
+.theme-modern .toc-list li span:first-child {
+  flex: 1;
+}
+
+.theme-modern .toc-list li span:last-child {
+  min-width: 40px;
+  text-align: right;
+  color: #64748b;
+}
+
+.theme-modern .tag {
+  display: inline-block;
+  padding: 3px 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  border-radius: 999px;
+  font-size: 10pt;
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.theme-modern .info-box {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+}
+
+.theme-modern .score-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+
+.theme-modern .score-bar-track {
+  flex: 1;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.theme-modern .score-bar-fill {
+  height: 100%;
+  background: #3b82f6;
+}
+
+/* 通用工具 */
+.empty-note {
+  color: #888;
+  font-style: italic;
+  font-size: 10pt;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   B5275 —— 「综合报告」面板打印/转 PDF（此前本文件从未被 import ⇒ 死资产）
+   ─────────────────────────────────────────────────────────────
+   报告面板用深色底 + 浅色字；浏览器直接打印会「白纸浅字」几乎不可读。
+   本节按 `:is(.summary-report, .report-layout)` 作用域改成纸面配色（深字白底），并给表格/小块加分页保护。
+   ═══════════════════════════════════════════════════════════════ */
+@media print {
+  :is(.summary-report, .report-layout) {
+    background: #fff !important;
+    color: #111 !important;
+  }
+
+  :is(.summary-report, .report-layout) :where(p, span, div, li, td, th, h1, h2, h3, h4, strong, em, b, i) {
+    color: #111 !important;
+    background-color: transparent !important;
+    text-shadow: none !important;
+  }
+
+  :is(.summary-report, .report-layout) :where(.bg-white\/\[0\.02\], .bg-\[\#0d0d1a\], .bg-\[\#111127\], .bg-slate-900\/60, .bg-amber-950\/20, .bg-\[\#1a1a2e\]) {
+    background: transparent !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  :is(.summary-report, .report-layout) :where(table, th, td, div, section) {
+    border-color: #cbd5e1;
+  }
+
+  :is(.summary-report, .report-layout) table {
+    page-break-inside: auto;
+    width: 100%;
+  }
+
+  :is(.summary-report, .report-layout) tr {
+    page-break-inside: avoid;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-keep {
+    page-break-inside: avoid;
+  }
+
+  /* 每张卡片另起一页（短卡片会留白，但保证「章节」边界清晰、便于装订阅读） */
+  :is(.summary-report, .report-layout) .report-print-card {
+    page-break-before: always;
+    border: 1px solid #cbd5e1 !important;
+    margin: 0 0 8mm 0;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-card:first-of-type {
+    page-break-before: auto;
+  }
+
+  :is(.summary-report, .report-layout) .no-print {
+    display: none !important;
+  }
+
+  /* B5305：报告模式（ReportLayout）的 6 个 section 逐节分页（封面 div 不算 section，首节不额外分页） */
+  .report-layout .report-print-section {
+    page-break-before: always;
+  }
+
+  .report-layout .report-print-section:first-of-type {
+    page-break-before: auto;
+  }
+
+  /* 卡片内的折叠按钮（SectionHeader）隐藏后，标题文字仍需保留 —— 它是 button 的子节点 */
+  :is(.summary-report, .report-layout) button {
+    display: block !important;
+    width: 100% !important;
+    text-align: left !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   B5279 —— 报告封面页 / 目录页（屏幕隐藏，打印各占一页）
+   ═══════════════════════════════════════════════════════════════ */
+.report-print-only {
+  display: none;
+}
+
+@media print {
+  :is(.summary-report, .report-layout) .report-print-only {
+    display: block !important;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover {
+    page-break-after: always;
+    text-align: center;
+    padding: 30mm 6mm 0;
+    border: none !important;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover .cover-kicker {
+    font-size: 9pt;
+    letter-spacing: 0.35em;
+    color: #666 !important;
+    margin-bottom: 14mm;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover h1 {
+    font-size: 24pt;
+    letter-spacing: 0.06em;
+    margin: 0 0 10mm;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover .cover-subject {
+    font-size: 12pt;
+    margin-bottom: 12mm;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover .cover-meta {
+    display: inline-block;
+    text-align: left;
+    font-size: 10pt;
+    line-height: 2;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+    padding: 4mm 6mm;
+    margin: 0 auto;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover .cover-meta div {
+    display: flex;
+    gap: 6mm;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover .cover-meta dt {
+    color: #555 !important;
+    min-width: 22mm;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover .cover-meta dd {
+    margin: 0;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-cover .cover-foot {
+    margin-top: 18mm;
+    font-size: 9pt;
+    color: #666 !important;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-toc {
+    page-break-after: always;
+    padding-top: 6mm;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-toc h2 {
+    font-size: 16pt;
+    border-bottom: 2px solid #999;
+    padding-bottom: 3mm;
+    margin: 0 0 6mm;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-toc ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 11pt;
+  }
+
+  :is(.summary-report, .report-layout) .report-print-toc li {
+    padding: 2.2mm 0;
+    border-bottom: 1px dotted #bbb;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6mm;
+  }
+
+  /* B5294：目录项右侧的一句话摘要（打印才显示；屏幕上只做 tooltip） */
+  :is(.summary-report, .report-layout) .report-print-toc .toc-hint {
+    font-size: 9pt;
+    color: #666 !important;
+    text-align: right;
+  }
+}

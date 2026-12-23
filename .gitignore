@@ -1,0 +1,61 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+server/data/*
+!server/data/knowledge_base.json
+scripts/out/
+temp_dading_extracted/
+server/data/geo_keys.json
+public/geo_keys.json
+
+# 本地参考资料/交付包/调试产物（不入库）
+*.pdf
+*.zip
+/补充资料/
+/补充资料_*/
+/改命/
+/神数推算系统.html
+/三神数全套重构详解.md
+/三神数算法详解.md
+/大定神数整合研究报告.md
+/大定数排盘_交付包_20260730.zip
+/马川算法提取报告.md
+/批命/
+
+# 调试输出/验收截图（不入库）
+curl_*_out.txt
+ocr_*.txt
+docs/build_analyze_log.txt
+docs/verify_*.png
+docs/verify_floorplan_*.png
+docs/verify_store_*.png
+tests/server/.tmp_*.json
+tsconfig.tsbuildinfo
+
+# 古籍原始 HTML 抓取壳（提取版全文在 txt/，来源 URL 记录于 _manifest.json，不入库）
+docs/gj/*.html
+
+# 临时探针/调试产物（每批次用后即删；AGENTS 防崩守则 #6）
+_tmp_*
+_probe_*
+_fetch_*
+_extract_*
+temp_*.txt
+tsc_*_check.txt
+vitest_*.log
+*.tsbuildinfo
+
+docs/gj/html/
+.pi/*.bak-*
+
+# B3352：测试证据归档（docs/evidence）需入库，豁免 _tmp_* 忽略规则
+!docs/evidence/_tmp_*
+.asset-retain/
+
+# B3869：审计判据演练目录（drills 用，跑完即删；不进 src/ 以免与仓库级扫描锁并行冲突）
+/tests/fixtures/_audit_*/

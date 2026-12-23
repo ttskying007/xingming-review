@@ -1,0 +1,294 @@
+{
+ "alignment": {
+  "target": {
+   "lat": 34.44656486486487,
+   "lng": 109.23733062529182,
+   "source": "bestPoints[0].coordinates"
+  },
+  "views": {
+   "2d": {
+    "x": 696,
+    "y": 410,
+    "inside": true,
+    "mapSize": [
+     1392,
+     819
+    ],
+    "markerAt": true
+   },
+   "3d": {
+    "x": 538,
+    "y": 294,
+    "inside": true
+   },
+   "3d-dragon": {
+    "x": 725,
+    "y": 266,
+    "inside": true
+   },
+   "cesium3d": {
+    "x": 696,
+    "y": 412,
+    "inside": true
+   }
+  },
+  "targets": [
+   {
+    "id": "xue1",
+    "lat": 34.44656486486487,
+    "lng": 109.23733062529182
+   },
+   {
+    "id": "mingtang",
+    "lat": 34.43832805662806,
+    "lng": 109.23483551167314
+   },
+   {
+    "id": "vein_start",
+    "lat": 34.34978236808237,
+    "lng": 109.27475732957198
+   },
+   {
+    "id": "vein_mid",
+    "lat": 34.35001933800533,
+    "lng": 109.31507463596094
+   },
+   {
+    "id": "vein_end",
+    "lat": 34.37243359073359,
+    "lng": 109.33214494280156
+   },
+   {
+    "id": "watergate",
+    "lat": 34.29006550836551,
+    "lng": 109.12754562607
+   },
+   {
+    "id": "zhuque",
+    "lat": 34.43629708849432,
+    "lng": 109.2496943935553
+   }
+  ],
+  "multi": {
+   "2d": [
+    {
+     "id": "xue1",
+     "x": 696,
+     "y": 410,
+     "inside": true
+    },
+    {
+     "id": "mingtang",
+     "x": 667,
+     "y": 526,
+     "inside": true
+    },
+    {
+     "id": "vein_start",
+     "x": 1132,
+     "y": 1776,
+     "inside": false
+    },
+    {
+     "id": "vein_mid",
+     "x": 1602,
+     "y": 1773,
+     "inside": false
+    },
+    {
+     "id": "vein_end",
+     "x": 1801,
+     "y": 1457,
+     "inside": false
+    },
+    {
+     "id": "watergate",
+     "x": -583,
+     "y": 2619,
+     "inside": false
+    },
+    {
+     "id": "zhuque",
+     "x": 840,
+     "y": 555,
+     "inside": true
+    }
+   ],
+   "3d": [
+    {
+     "id": "xue1",
+     "x": 538,
+     "y": 294,
+     "inside": true
+    },
+    {
+     "id": "mingtang",
+     "x": 523,
+     "y": 311,
+     "inside": true
+    },
+    {
+     "id": "vein_start",
+     "x": 681,
+     "y": 525,
+     "inside": true
+    },
+    {
+     "id": "vein_mid",
+     "x": 924,
+     "y": 537,
+     "inside": true
+    },
+    {
+     "id": "vein_end",
+     "x": 992,
+     "y": 458,
+     "inside": true
+    },
+    {
+     "id": "watergate",
+     "x": -581,
+     "y": 949,
+     "inside": false
+    },
+    {
+     "id": "zhuque",
+     "x": 583,
+     "y": 315,
+     "inside": true
+    }
+   ],
+   "3d-dragon": [
+    {
+     "id": "xue1",
+     "x": 725,
+     "y": 266,
+     "inside": true
+    },
+    {
+     "id": "mingtang",
+     "x": 712,
+     "y": 273,
+     "inside": true
+    },
+    {
+     "id": "vein_start",
+     "x": 632,
+     "y": 304,
+     "inside": true
+    },
+    {
+     "id": "vein_mid",
+     "x": 704,
+     "y": 386,
+     "inside": true
+    },
+    {
+     "id": "vein_end",
+     "x": 770,
+     "y": 384,
+     "inside": true
+    },
+    {
+     "id": "watergate",
+     "x": 362,
+     "y": 352,
+     "inside": true
+    },
+    {
+     "id": "zhuque",
+     "x": 729,
+     "y": 286,
+     "inside": true
+    }
+   ],
+   "cesium3d": [
+    {
+     "id": "xue1",
+     "x": 696,
+     "y": 412,
+     "inside": true
+    },
+    {
+     "id": "mingtang",
+     "x": 600,
+     "y": 682,
+     "inside": true
+    },
+    {
+     "id": "vein_start",
+     "x": -1,
+     "y": -1,
+     "inside": false
+    },
+    {
+     "id": "vein_mid",
+     "x": -1,
+     "y": -1,
+     "inside": false
+    },
+    {
+     "id": "vein_end",
+     "x": -1,
+     "y": -1,
+     "inside": false
+    },
+    {
+     "id": "watergate",
+     "x": -1,
+     "y": -1,
+     "inside": false
+    },
+    {
+     "id": "zhuque",
+     "x": 1199,
+     "y": 769,
+     "inside": true
+    }
+   ]
+  },
+  "multiSummary": {
+   "counts": {
+    "2d": {
+     "inside": 3,
+     "total": 7
+    },
+    "3d": {
+     "inside": 6,
+     "total": 7
+    },
+    "3d-dragon": {
+     "inside": 7,
+     "total": 7
+    },
+    "cesium3d": {
+     "inside": 3,
+     "total": 7
+    }
+   },
+   "residuals": {
+    "2d-vs-dragon": {
+     "n": 3,
+     "rms": 1.74
+    },
+    "2d-vs-cesium": {
+     "n": 3,
+     "rms": 45.65
+    },
+    "2d-vs-terrain3d": {
+     "n": 3,
+     "rms": 8.79
+    }
+   }
+  }
+ },
+ "checks": {
+  "ok2d": true,
+  "okSat": true,
+  "ok3d": true,
+  "okDragon": true,
+  "okCesium": true,
+  "okAlignment": true,
+  "okMulti": true
+ }
+}

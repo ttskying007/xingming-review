@@ -1,0 +1,1247 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap');
+
+@import "tailwindcss";
+
+@import "tw-animate-css";
+
+@import "shadcn/tailwind.css";
+
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-cosmic-bg: #02040a;
+  --color-cosmic-card: rgba(7, 11, 26, 0.6);
+  --color-cosmic-border: rgba(217, 119, 6, 0.15);
+  --color-astro-gold: #d97706;
+  --color-nebula-violet: #6366f1;
+
+  /**
+   * B4392 —— **无外网时字体不许悄悄退化成通用 `serif`**。
+   *
+   * 现状：`@import` 从 `fonts.googleapis.com` 取 Cinzel / Outfit / Noto Serif SC。
+   * 实测（无头浏览器，本机）：`fonts.gstatic.com` 的请求 `net::ERR_FAILED`
+   * （`--no-proxy-server` 也拦不住系统级隧道）⇒ 标题实际落在通用 `serif`（Windows 上是 Times/SimSun 的随机组合）。
+   * 国内真实用户大概率同样取不到 Google Fonts。
+   *
+   * 处置：把**本机常见中/西文衬线**显式排进栈里（不下载任何东西，零网络依赖）：
+   *   Source Han Serif SC（思源宋体）/ Songti SC（macOS）/ STSong / SimSun（Windows）/ Noto Serif CJK SC。
+   * 无衬线同理补 PingFang SC / Microsoft YaHei，避免 `system-ui` 在部分环境落到 Arial 导致中文发虚。
+   */
+  --font-serif: "Cinzel", "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "Outfit", "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", "Noto Sans CJK SC", system-ui, sans-serif;
+
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* ===== 浏览器兼容色板覆盖（hex 替换 oklch，兼容 360/QQ/Chrome<111） ===== */
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  --color-zinc-50: #fafafa;
+  --color-zinc-100: #f4f4f5;
+  --color-zinc-200: #e4e4e7;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-700: #3f3f46;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+  --color-zinc-950: #09090b;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+  --color-neutral-950: #0a0a0a;
+  --color-stone-50: #fafaf9;
+  --color-stone-100: #f5f5f4;
+  --color-stone-200: #e7e5e4;
+  --color-stone-300: #d6d3d1;
+  --color-stone-400: #a8a29e;
+  --color-stone-500: #78716c;
+  --color-stone-600: #57534e;
+  --color-stone-700: #44403c;
+  --color-stone-800: #292524;
+  --color-stone-900: #1c1917;
+  --color-stone-950: #0c0a09;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-red-500: #ef4444;
+  --color-red-600: #dc2626;
+  --color-red-700: #b91c1c;
+  --color-red-800: #991b1b;
+  --color-red-900: #7f1d1d;
+  --color-red-950: #450a0a;
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #fed7aa;
+  --color-orange-300: #fdba74;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-orange-600: #ea580c;
+  --color-orange-700: #c2410c;
+  --color-orange-800: #9a3412;
+  --color-orange-900: #7c2d12;
+  --color-orange-950: #431407;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-amber-950: #451a03;
+  --color-yellow-50: #fefce8;
+  --color-yellow-100: #fef9c3;
+  --color-yellow-200: #fef08a;
+  --color-yellow-300: #fde047;
+  --color-yellow-400: #facc15;
+  --color-yellow-500: #eab308;
+  --color-yellow-600: #ca8a04;
+  --color-yellow-700: #a16207;
+  --color-yellow-800: #854d0e;
+  --color-yellow-900: #713f12;
+  --color-yellow-950: #422006;
+  --color-lime-50: #f7fee7;
+  --color-lime-100: #ecfccb;
+  --color-lime-200: #d9f99d;
+  --color-lime-300: #bef264;
+  --color-lime-400: #a3e635;
+  --color-lime-500: #84cc16;
+  --color-lime-600: #65a30d;
+  --color-lime-700: #4d7c0f;
+  --color-lime-800: #3f6212;
+  --color-lime-900: #365314;
+  --color-lime-950: #1a2e05;
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-300: #86efac;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-green-800: #166534;
+  --color-green-900: #14532d;
+  --color-green-950: #052e16;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-300: #5eead4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-teal-600: #0d9488;
+  --color-teal-700: #0f766e;
+  --color-teal-800: #115e59;
+  --color-teal-900: #134e4a;
+  --color-teal-950: #042f2e;
+  --color-cyan-50: #ecfeff;
+  --color-cyan-100: #cffafe;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-300: #67e8f9;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+  --color-cyan-700: #0e7490;
+  --color-cyan-800: #155e75;
+  --color-cyan-900: #164e63;
+  --color-cyan-950: #083344;
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-300: #7dd3fc;
+  --color-sky-400: #38bdf8;
+  --color-sky-500: #0ea5e9;
+  --color-sky-600: #0284c7;
+  --color-sky-700: #0369a1;
+  --color-sky-800: #075985;
+  --color-sky-900: #0c4a6e;
+  --color-sky-950: #082f49;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-300: #a5b4fc;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-indigo-600: #4f46e5;
+  --color-indigo-700: #4338ca;
+  --color-indigo-800: #3730a3;
+  --color-indigo-900: #312e81;
+  --color-indigo-950: #1e1b4b;
+  --color-violet-50: #f5f3ff;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+  --color-violet-950: #2e1065;
+  --color-purple-50: #faf5ff;
+  --color-purple-100: #f3e8ff;
+  --color-purple-200: #e9d5ff;
+  --color-purple-300: #d8b4fe;
+  --color-purple-400: #c084fc;
+  --color-purple-500: #a855f7;
+  --color-purple-600: #9333ea;
+  --color-purple-700: #7e22ce;
+  --color-purple-800: #6b21a8;
+  --color-purple-900: #581c87;
+  --color-purple-950: #3b0764;
+  --color-fuchsia-50: #fdf4ff;
+  --color-fuchsia-100: #fae8ff;
+  --color-fuchsia-200: #f5d0fe;
+  --color-fuchsia-300: #f0abfc;
+  --color-fuchsia-400: #e879f9;
+  --color-fuchsia-500: #d946ef;
+  --color-fuchsia-600: #c026d3;
+  --color-fuchsia-700: #a21caf;
+  --color-fuchsia-800: #86198f;
+  --color-fuchsia-900: #701a75;
+  --color-fuchsia-950: #4a044e;
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-300: #f9a8d4;
+  --color-pink-400: #f472b6;
+  --color-pink-500: #ec4899;
+  --color-pink-600: #db2777;
+  --color-pink-700: #be185d;
+  --color-pink-800: #9d174d;
+  --color-pink-900: #831843;
+  --color-pink-950: #500724;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  --color-rose-800: #9f1239;
+  --color-rose-900: #881337;
+  --color-rose-950: #4c0519;
+}
+
+@utility glass-card {
+  background-color: var(--color-cosmic-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-cosmic-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@utility glow-border {
+  border: 1px solid var(--color-cosmic-border);
+  transition: border-color 0.3s, box-shadow 0.3s;
+
+  &:hover {
+    border-color: rgba(217, 119, 6, 0.3);
+    box-shadow: 0 0 15px rgba(217, 119, 6, 0.08);
+  }
+}
+
+@utility custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.2) rgba(3, 6, 18, 0.5);
+
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: rgba(3, 6, 18, 0.5);
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.2);
+    border-radius: 3px;
+
+    &:hover {
+      background: rgba(99, 102, 241, 0.4);
+    }
+  }
+}
+
+/* R12/R2-4: 十字星与煞点 marker 层级修复——罗盘 overlay（absolute inset-0 无 z-index，DOM 顺序在
+   地图容器之后）默认覆盖 .maplibregl-marker，导致"点击地图无十字星标注"。marker 提升至罗盘之上。 */
+.maplibregl-marker {
+  z-index: 25;
+}
+
+/* ===== 语义主题变量体系（dark 为默认值；light/high-contrast 覆盖变量） =====
+   组件按语义变量取色，主题切换只改变量、避免逐类 !important。
+   长尾组件仍用 tailwind slate 类，下方 light-theme 段落对高频类做兜底覆盖。 */
+:root {
+  --bg-primary: #02040a;      /* 页面底色 */
+  --bg-secondary: #070b1a;    /* 次级容器 */
+  --bg-card: rgba(7, 11, 26, 0.6);   /* 卡片/面板 */
+  --bg-elevated: #0f0f23;     /* 浮层/模态 */
+  --bg-inset: #1a1a3e;        /* 内嵌区块 */
+
+  --text-primary: #f8fafc;    /* 主文字 */
+  --text-secondary: #cbd5e1;  /* 次文字 */
+  --text-muted: #94a3b8;      /* 弱化文字 */
+  --text-inverse: #0f172a;    /* 反色文字（浅底用） */
+
+  --border-primary: rgba(217, 119, 6, 0.15);
+  --border-subtle: rgba(148, 163, 184, 0.18);
+
+  --accent: #d97706;          /* 琥珀主强调（shadcn 组件复用此变量，保持琥珀语义） */
+  --accent-strong: #f59e0b;
+  --accent-alt: #6366f1;      /* 星云紫 */
+
+  --score-high: #4ade80;
+  --score-mid: #fbbf24;
+  --score-low: #f87171;
+
+  --shadow-card: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* ===== shadcn 语义变量（暗色默认：slate 暗底 + amber 主色映射 --accent #d97706） =====
+     shadcn 组件（src/components/ui/*）消费；.light-theme/.high-contrast 覆盖同名词。
+     与上方 --bg-primary/--accent 语义体系并存，互不覆盖。 */
+  --background: #02040a;
+  --foreground: #f8fafc;
+  --card: rgba(7, 11, 26, 0.6);
+  --card-foreground: #f8fafc;
+  --popover: #0f0f23;
+  --popover-foreground: #f8fafc;
+  --primary: #d97706;
+  --primary-foreground: #1a1206;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #d97706;
+  --accent-foreground: #1a1206;
+  --destructive: #f87171;
+  --border: rgba(148, 163, 184, 0.18);
+  --input: rgba(148, 163, 184, 0.25);
+  --ring: rgba(217, 119, 6, 0.5);
+  --chart-1: #f59e0b;
+  --chart-2: #6366f1;
+  --chart-3: #4ade80;
+  --chart-4: #f87171;
+  --chart-5: #38bdf8;
+  --radius: 0.625rem;
+  --sidebar: #0b1020;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #d97706;
+  --sidebar-primary-foreground: #1a1206;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(148, 163, 184, 0.18);
+  --sidebar-ring: rgba(217, 119, 6, 0.5);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ===== 语义变量工具类（T0-2：组件消费侧统一入口） =====
+   新代码一律用这些类取底色/边框/文字，替代硬编码十六进制任意值。 */
+.bg-theme-primary  { background-color: var(--bg-primary); }
+.bg-theme-secondary{ background-color: var(--bg-secondary); }
+.bg-theme-card     { background-color: var(--bg-card); }
+.bg-theme-elevated { background-color: var(--bg-elevated); }
+.bg-theme-inset    { background-color: var(--bg-inset); }
+.border-theme      { border-color: var(--border-primary); }
+.border-theme-subtle { border-color: var(--border-subtle); }
+.text-theme-1 { color: var(--text-primary); }
+.text-theme-2 { color: var(--text-secondary); }
+.text-theme-3 { color: var(--text-muted); }
+.text-theme-accent { color: var(--accent-strong); }
+
+/* ===== 全局字号地板（T0-2：一处覆盖存量上千处任意值小字号，可读性优先） =====
+   桌面默认把过小的任意值类统一抬到可读区间；响应式段另有小屏地板。 */
+/**
+ * B5096 —— 这条 8/9px 地板现在是**纯防御**：
+ * 源码里 1,337 处 `text-[8px]` / `text-[9px]` 已统一写成 `text-[11px]`（渲染完全等价，
+ * 前后字号直方图逐键相同，见 `scripts/probe_b5096_font_histogram.mjs`），
+ * 且 lint 的「字号过小」已是**棘轮（基线 0）**。
+ * 保留这条规则是为了万一有遗留/第三方标记（旧构建缓存、外部注入 HTML）落进来仍然可读。
+ */
+/* B5243：`[5px]~[7px]` 一并加进地板（此前只有 8/9px —— 实测 7px 在 21 处直出 7px 字，
+   而 eslint 只禁 8|9 ⇒ 比被禁的更小反而没人管）*/
+.text-\[5px\], .text-\[6px\], .text-\[7px\], .text-\[8px\], .text-\[9px\] { font-size: 11px !important; }
+.text-\[10px\] { font-size: 12px !important; }
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.2) rgba(3, 6, 18, 0.5);
+}
+
+/* ===== 风水地图标注样式 ===== */
+.fs-label {
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 11px;
+  white-space: nowrap;
+  font-family: 'Noto Serif SC', serif;
+  line-height: 1.5;
+}
+.fs-label.ancestor  { border-left: 3px solid #ff0000; }
+.fs-label.parent   { border-left: 3px solid #ff6600; }
+.fs-label.facing-mt { border-left: 3px solid #00ff88; }
+.fs-label.table-mt { border-left: 3px solid #cc66ff; }
+.fs-label.water-gate { border-left: 3px solid #0066ff; }
+.fs-label.sand-l   { border-left: 3px solid #4CAF50; }
+.fs-label.sand-r   { border-left: 3px solid #FFD700; }
+.fs-label.fenjin   { color: #ffcc00; font-size: 10px; }
+.fs-label.gua      { color: #ffcc00; font-weight: bold; font-size: 12px; }
+
+/* ===== 图层控制面板 ===== */
+.fs-layer-control {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  background: rgba(10, 10, 26, 0.92);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 90px;
+  max-height: 340px;
+  overflow-y: auto;
+  backdrop-filter: blur(8px);
+}
+.fs-layer-control-title {
+  font-size: 10px;
+  color: rgba(217, 119, 6, 0.8);
+  font-weight: 600;
+  margin-bottom: 6px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.fs-layer-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color 0.15s;
+}
+.fs-layer-label:hover {
+  color: #f8fafc;
+}
+.fs-layer-label input[type='checkbox'] {
+  accent-color: #d97706;
+  width: 12px;
+  height: 12px;
+  cursor: pointer;
+}
+
+/* ===== 打印样式 ===== */
+@media print {
+  /* 隐藏交互元素 */
+  .no-print, button, .sidebar, nav { display: none !important; }
+
+  /* 白色背景 */
+  body { background: white !important; color: black !important; }
+
+  /* SVG不被截断 */
+  svg { page-break-inside: avoid; max-width: 100% !important; }
+
+  /* 分页控制 */
+  .report-section { page-break-before: always; }
+  .report-section:first-child { page-break-before: auto; }
+
+  /* 去除阴影和圆角 */
+  * { box-shadow: none !important; border-radius: 0 !important; }
+}
+
+/* ===== 响应式适配 ===== */
+@media (max-width: 768px) {
+  /* 小屏字号地板 10px：只压 sm，不再把 xs 及以下压到不可读 */
+  .text-sm { font-size: 0.75rem !important; }
+  .text-xs { font-size: 0.6875rem !important; }
+  .text-\[11px\] { font-size: 10px !important; }
+  .text-\[10px\], .text-\[9px\] { font-size: 10px !important; }
+
+  /* SVG 自适应全宽 */
+  svg[viewBox] {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+  }
+
+  /* 面板组件改为全宽 */
+  .glass-card,
+  [class*="rounded-xl"] {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* 网格布局简化列数 */
+  .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .grid-cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  /* 风水地图控件缩小 */
+  .fs-layer-control {
+    min-width: 70px;
+    max-height: 200px;
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* 超小屏同守 10px 地板（可读性优先于信息密度） */
+  .text-sm { font-size: 0.6875rem !important; }
+  .text-xs { font-size: 0.625rem !important; }
+  .text-\[11px\], .text-\[10px\] { font-size: 10px !important; }
+  .text-\[9px\], .text-\[8px\] { font-size: 10px !important; }
+
+  /* 隐藏次要信息 */
+  .hide-mobile,
+  [data-secondary] {
+    display: none !important;
+  }
+
+  /* 网格全部单列 */
+  .grid-cols-4,
+  .grid-cols-3,
+  .grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* 地图控件最小化 */
+  .fs-layer-control {
+    min-width: 60px;
+    max-height: 150px;
+    padding: 4px 6px;
+    font-size: 9px;
+  }
+
+  /* 风水标注缩小 */
+  .fs-label {
+    font-size: 9px;
+    padding: 1px 4px;
+  }
+}
+
+/* ===== 流年大运评分颜色模式 ===== */
+
+/* 默认暗色模式评分颜色（已内置于组件） */
+.score-high { color: #4ade80; font-weight: bold; }
+.score-mid  { color: #fbbf24; font-weight: bold; }
+.score-low  { color: #f87171; font-weight: bold; }
+
+/* 高对比模式 */
+.high-contrast {
+  --cosmic-bg: #000000;
+  --cosmic-card: rgba(0, 0, 0, 0.9);
+  --cosmic-border: rgba(255, 215, 0, 0.4);
+  /* 语义变量覆盖（黑底高对比） */
+  --bg-primary: #000000;
+  --bg-secondary: #050505;
+  --bg-card: rgba(0, 0, 0, 0.9);
+  --bg-elevated: #0a0a0a;
+  --bg-inset: #101010;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --border-primary: rgba(255, 215, 0, 0.4);
+  --border-subtle: rgba(255, 215, 0, 0.3);
+  --accent: #ffcc00;
+  --score-high: #00ff00;
+  --score-mid: #ffcc00;
+  --score-low: #ff3333;
+  /* shadcn 变量覆盖（黑底高对比） */
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #050505;
+  --card-foreground: #ffffff;
+  --popover: #0a0a0a;
+  --popover-foreground: #ffffff;
+  --primary: #ffcc00;
+  --primary-foreground: #000000;
+  --secondary: #101010;
+  --secondary-foreground: #ffffff;
+  --muted: #101010;
+  --muted-foreground: #cbd5e1;
+  --accent: #ffcc00;
+  --accent-foreground: #000000;
+  --destructive: #ff3333;
+  --border: rgba(255, 215, 0, 0.4);
+  --input: rgba(255, 215, 0, 0.4);
+  --ring: rgba(255, 204, 0, 0.7);
+  --sidebar: #050505;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffcc00;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #101010;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: rgba(255, 215, 0, 0.4);
+  --sidebar-ring: rgba(255, 204, 0, 0.7);
+}
+.high-contrast body,
+.high-contrast .app-root {
+  background: #000000 !important;
+}
+.high-contrast .score-high { color: #00ff00 !important; font-weight: bold; }
+.high-contrast .score-mid  { color: #ffcc00 !important; font-weight: bold; }
+.high-contrast .score-low  { color: #ff3333 !important; font-weight: bold; }
+.high-contrast .text-slate-400,
+.high-contrast .text-slate-500,
+.high-contrast .text-slate-600 { color: #cbd5e1 !important; }
+
+/* 亮色模式（浅色背景）——覆盖语义变量 + 高频 tailwind 类兜底 */
+.light-theme {
+  /* 语义变量覆盖（组件优先取这些变量） */
+  --bg-primary: #f1f3f6;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-inset: #edf0f5;
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #334155;
+  --text-muted: #5b6b82;
+  --text-inverse: #f8fafc;
+  --accent-strong: #b45309;
+
+  --border-primary: rgba(217, 119, 6, 0.4);
+  --border-subtle: rgba(100, 116, 139, 0.3);
+
+  --score-high: #15803d;
+  --score-mid: #b45309;
+  --score-low: #b91c1c;
+
+  --shadow-card: 0 2px 12px 0 rgba(15, 23, 42, 0.08);
+
+  /* shadcn 变量覆盖（浅色底） */
+  --background: #f1f3f6;
+  --foreground: #1a1a2e;
+  --card: #ffffff;
+  --card-foreground: #1a1a2e;
+  --popover: #ffffff;
+  --popover-foreground: #1a1a2e;
+  --primary: #b45309;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f5;
+  --secondary-foreground: #334155;
+  --muted: #eef1f5;
+  --muted-foreground: #64748b;
+  --accent: #b45309;
+  --accent-foreground: #ffffff;
+  --destructive: #dc2626;
+  --border: rgba(100, 116, 139, 0.25);
+  --input: rgba(100, 116, 139, 0.3);
+  --ring: rgba(180, 83, 9, 0.5);
+  --chart-1: #b45309;
+  --chart-2: #4f46e5;
+  --chart-3: #15803d;
+  --chart-4: #b91c1c;
+  --chart-5: #0369a1;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1a1a2e;
+  --sidebar-primary: #b45309;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef1f5;
+  --sidebar-accent-foreground: #334155;
+  --sidebar-border: rgba(100, 116, 139, 0.25);
+  --sidebar-ring: rgba(180, 83, 9, 0.5);
+
+  /* 兼容旧的 cosmic 变量名 */
+  --cosmic-bg: #f1f3f6;
+  --cosmic-card: rgba(255, 255, 255, 0.95);
+  --cosmic-border: rgba(217, 119, 6, 0.3);
+  color-scheme: light;
+}
+.light-theme body,
+.light-theme .app-root {
+  background: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* 评分色 */
+.light-theme .score-high { color: var(--score-high) !important; }
+.light-theme .score-mid  { color: var(--score-mid) !important; }
+.light-theme .score-low  { color: var(--score-low) !important; }
+
+/* 玻璃卡片/浮层背景 */
+.light-theme .glass-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-primary) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* 高频背景类（slate 深色系 → 浅色） */
+.light-theme .bg-slate-950,
+.light-theme .bg-slate-900,
+.light-theme .bg-slate-900\/50,
+.light-theme .bg-slate-900\/80,
+.light-theme .bg-slate-900\/95,
+.light-theme .bg-slate-800\/50 { background-color: #eef1f5 !important; }
+.light-theme .bg-slate-800,
+.light-theme .bg-slate-700 { background-color: #dfe4ea !important; }
+
+/* 布局框架任意值色类（TopBar/SideNav/BottomBar/ThreePaneLayout 深底 → 浅底） */
+.light-theme .bg-\[\#111127\],
+.light-theme .bg-\[\#0f0f23\],
+.light-theme .bg-\[\#0d0d1f\],
+.light-theme .bg-\[\#02040a\]\/80 { background-color: var(--bg-secondary) !important; }
+.light-theme .bg-\[\#12122a\],
+.light-theme .bg-\[\#1a1a2e\] { background-color: var(--bg-inset) !important; }
+.light-theme .bg-\[\#1a1a3e\] { background-color: #dbe3ee !important; }
+.light-theme .hover\:bg-\[\#15152a\]:hover,
+.light-theme .hover\:bg-\[\#222244\]:hover { background-color: #e2e8f0 !important; }
+.light-theme .border-\[\#1a1a3e\],
+.light-theme .border-\[\#2a2a4e\] { border-color: var(--border-subtle) !important; }
+
+/* 高频文字类（slate 浅色系 → 深色）。
+   注意：不覆盖 .text-white——它几乎只用于彩色实底按钮，反转会造成"深字压深彩底" */
+.light-theme .text-slate-100 { color: #0f172a !important; }
+.light-theme .text-slate-200 { color: #1e293b !important; }
+.light-theme .text-slate-300 { color: #334155 !important; }
+.light-theme .text-slate-400 { color: #475569 !important; }
+.light-theme .text-slate-500 { color: #64748b !important; }
+
+/* 边框类 */
+.light-theme .border-slate-800,
+.light-theme .border-slate-700,
+.light-theme .border-slate-600 { border-color: var(--border-subtle) !important; }
+
+/* 强调色在浅底加深以保证对比度 */
+.light-theme .text-amber-400,
+.light-theme .text-amber-300 { color: #b45309 !important; }
+.light-theme .text-sky-400,
+.light-theme .text-sky-300 { color: #0369a1 !important; }
+
+/* ===== fix3 亮色主题补漏：透明度背景 / 边框 / 彩色强调 / placeholder ===== */
+
+/* slate 深色透明度背景（900/950/800 系列 → 浅色灰阶） */
+.light-theme .bg-slate-900\/30 { background-color: #f0f2f6 !important; }
+.light-theme .bg-slate-900\/40 { background-color: #eceff4 !important; }
+.light-theme .bg-slate-900\/60 { background-color: #e4e9f0 !important; }
+.light-theme .bg-slate-900\/70 { background-color: #dfe5ee !important; }
+.light-theme .bg-slate-900\/90 { background-color: #d5dce6 !important; }
+.light-theme .bg-slate-950\/50 { background-color: #e2e8f0 !important; }
+.light-theme .bg-slate-950\/70 { background-color: #d4dbe6 !important; }
+.light-theme .bg-slate-800\/40 { background-color: #eaeef4 !important; }
+.light-theme .bg-slate-800\/60 { background-color: #e2e8f0 !important; }
+.light-theme .bg-slate-800\/90 { background-color: #d3dae4 !important; }
+.light-theme .hover\:bg-slate-800\/80:hover { background-color: #e2e8f0 !important; }
+.light-theme .hover\:bg-slate-800\/60:hover { background-color: #e2e8f0 !important; }
+.light-theme .hover\:bg-slate-900\/40:hover { background-color: #e4e9f0 !important; }
+
+/* 布局框架任意值深底（BaziPanel 卡片 / 表格表头 / 地图占位等） */
+.light-theme .bg-\[\#0d0d1a\] { background-color: #eef1f5 !important; }
+.light-theme .bg-\[\#0a0a1a\] { background-color: #eef1f5 !important; }
+.light-theme .bg-\[\#0a0a1a\]\/50 { background-color: #eef1f5 !important; }
+.light-theme .bg-\[\#0a0a1a\]\/85 { background-color: #e8ecf2 !important; }
+.light-theme .bg-\[\#0a0a18\]\/50 { background-color: #eef1f5 !important; }
+
+/* slate 透明度边框 */
+.light-theme .border-slate-800\/30,
+.light-theme .border-slate-800\/60,
+.light-theme .border-slate-700\/50 { border-color: var(--border-subtle) !important; }
+
+/* placeholder（浅底弱文字） */
+.light-theme .placeholder-slate-600::placeholder { color: #64748b !important; }
+
+/* 彩色强调文字在浅底加深（300/400 系列 + 透明度变体） */
+.light-theme .text-emerald-300,
+.light-theme .text-emerald-300\/80 { color: #15803d !important; }
+.light-theme .text-emerald-400 { color: #16a34a !important; }
+.light-theme .text-rose-300,
+.light-theme .text-rose-300\/80 { color: #e11d48 !important; }
+.light-theme .text-rose-400 { color: #be123c !important; }
+.light-theme .text-red-300,
+.light-theme .text-red-300\/80 { color: #dc2626 !important; }
+.light-theme .text-red-400 { color: #b91c1c !important; }
+.light-theme .text-indigo-300,
+.light-theme .text-indigo-300\/70 { color: #4f46e5 !important; }
+.light-theme .text-indigo-400 { color: #4338ca !important; }
+.light-theme .text-violet-300 { color: #7c3aed !important; }
+.light-theme .text-cyan-300 { color: #0e7490 !important; }
+.light-theme .text-sky-300\/70,
+.light-theme .text-sky-400\/80 { color: #0369a1 !important; }
+.light-theme .text-amber-300\/70,
+.light-theme .text-amber-400\/80 { color: #b45309 !important; }
+
+/* 彩色胶囊/徽章背景（950 深色底 → 浅色透明底） */
+.light-theme .bg-emerald-950\/20 { background-color: rgba(5, 150, 105, 0.08) !important; }
+.light-theme .bg-emerald-950\/30 { background-color: rgba(5, 150, 105, 0.12) !important; }
+.light-theme .bg-emerald-950\/40 { background-color: rgba(5, 150, 105, 0.16) !important; }
+.light-theme .bg-red-950\/20 { background-color: rgba(220, 38, 38, 0.08) !important; }
+.light-theme .bg-red-950\/40 { background-color: rgba(220, 38, 38, 0.14) !important; }
+.light-theme .bg-amber-950\/10 { background-color: rgba(217, 119, 6, 0.08) !important; }
+.light-theme .bg-amber-950\/20 { background-color: rgba(217, 119, 6, 0.12) !important; }
+.light-theme .bg-amber-950\/30 { background-color: rgba(217, 119, 6, 0.16) !important; }
+.light-theme .bg-sky-950\/20 { background-color: rgba(2, 132, 199, 0.08) !important; }
+.light-theme .bg-sky-950\/30 { background-color: rgba(2, 132, 199, 0.12) !important; }
+.light-theme .bg-indigo-950\/20 { background-color: rgba(99, 102, 241, 0.08) !important; }
+.light-theme .bg-indigo-950\/30 { background-color: rgba(99, 102, 241, 0.12) !important; }
+.light-theme .bg-indigo-600\/20 { background-color: rgba(99, 102, 241, 0.12) !important; }
+.light-theme .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.10) !important; }
+
+/* 彩色边框（800/900 深色 → 浅色） */
+.light-theme .border-emerald-800\/40,
+.light-theme .border-emerald-800\/50,
+.light-theme .border-emerald-900\/50 { border-color: rgba(5, 150, 105, 0.35) !important; }
+.light-theme .border-red-800\/50,
+.light-theme .border-red-900\/40,
+.light-theme .border-red-900\/50 { border-color: rgba(220, 38, 38, 0.35) !important; }
+.light-theme .border-amber-800\/60,
+.light-theme .border-amber-900\/20 { border-color: rgba(217, 119, 6, 0.4) !important; }
+.light-theme .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.4) !important; }
+.light-theme .border-sky-500\/30 { border-color: rgba(2, 132, 199, 0.4) !important; }
+.light-theme .border-indigo-500\/30,
+.light-theme .border-indigo-500\/40 { border-color: rgba(99, 102, 241, 0.35) !important; }
+.light-theme .border-amber-500\/30,
+.light-theme .border-amber-500\/50 { border-color: rgba(217, 119, 6, 0.4) !important; }
+
+/* 滚动条浅色（track/thumb 换浅底） */
+.light-theme .custom-scrollbar {
+  scrollbar-color: rgba(99, 102, 241, 0.4) rgba(226, 232, 240, 0.8);
+}
+
+/* ===== fix3 亮色主题 SVG 可视化兜底：硬编码深色 → 浅色（属性选择器精准命中，暗色零影响） ===== */
+.light-theme svg text[fill="#333"] { fill: #1e293b !important; }
+.light-theme svg text[fill="#444"],
+.light-theme svg text[fill="#555"],
+.light-theme svg text[fill="#666"],
+.light-theme svg text[fill="#777"],
+.light-theme svg text[fill="#888"],
+.light-theme svg text[fill="#999"] { fill: #475569 !important; }
+.light-theme svg text[stroke="rgba(10,10,31,0.8)"] { stroke: rgba(255, 255, 255, 0.9) !important; }
+.light-theme svg circle[fill="rgba(255,255,255,0.03)"],
+.light-theme svg rect[fill="rgba(255,255,255,0.03)"],
+.light-theme svg ellipse[fill="rgba(255,255,255,0.03)"],
+.light-theme svg rect[fill="rgba(255,255,255,0.01)"] { fill: rgba(15, 23, 42, 0.04) !important; }
+.light-theme svg line[stroke="#1a1a2e"],
+.light-theme svg path[stroke="#1a1a2e"],
+.light-theme svg circle[stroke="#1a1a2e"],
+.light-theme svg rect[stroke="#1a1a2e"] { stroke: #cbd5e1 !important; }
+
+/* ===== fix3a 亮色主题补漏：第二轮全量排查新增深色任意值 / 透明度 / 边框 / hover ===== */
+
+/* 深色任意值实底（CaseComparisonView 对比卡等） */
+.light-theme .bg-\[\#0a0a1f\],
+.light-theme .bg-\[\#04060f\] { background-color: var(--bg-secondary) !important; }
+
+/* 深色任意值透明度（AIChatPanel / LegendPanel / LifeKlinePanel / YangResultsPanel / 门店风水等） */
+.light-theme .bg-\[\#0f0f23\]\/50,
+.light-theme .bg-\[\#0f0f23\]\/80 { background-color: #eef1f5 !important; }
+.light-theme .bg-\[\#0f0f23\]\/92,
+.light-theme .bg-\[\#0f0f23\]\/95 { background-color: #e6eaf1 !important; }
+.light-theme .bg-\[\#0d0d1a\]\/60 { background-color: #e8ecf2 !important; }
+.light-theme .bg-\[\#0b0f1e\]\/95 { background-color: #e6eaf1 !important; }
+.light-theme .bg-\[\#0f172a\]\/50 { background-color: #eef1f5 !important; }
+.light-theme .bg-\[\#0a1628\]\/85,
+.light-theme .bg-\[\#0a1628\]\/92 { background-color: #e4e9f0 !important; }
+.light-theme .bg-\[\#101a30\]\/80,
+.light-theme .bg-\[\#12122a\]\/80 { background-color: #e8ecf2 !important; }
+
+/* slate 950 剩余透明度档位（NumerologyPanel / BaziPanel / App / CaseComparisonView） */
+.light-theme .bg-slate-950\/20 { background-color: #f2f4f8 !important; }
+.light-theme .bg-slate-950\/30 { background-color: #eef1f5 !important; }
+.light-theme .bg-slate-950\/40 { background-color: #eaeef4 !important; }
+.light-theme .bg-slate-950\/60 { background-color: #e0e6ee !important; }
+
+/* hover 深色剩余档位 */
+.light-theme .hover\:bg-slate-800:hover { background-color: #e2e8f0 !important; }
+.light-theme .hover\:bg-\[\#1a1a3e\]:hover { background-color: #e2e8f0 !important; }
+
+/* 深色任意值边框（NumerologyPanel / BaziPanel / CaseComparisonView） */
+.light-theme .border-\[\#111127\],
+.light-theme .border-\[\#222244\] { border-color: var(--border-subtle) !important; }
+.light-theme .border-slate-900,
+.light-theme .border-slate-900\/60 { border-color: var(--border-subtle) !important; }
+
+/* ===== fix3a 亮色主题补漏：第三轮（slate 剩余档位 / 彩色透明底徽章 / 深色任意值徽章） ===== */
+
+/* slate 剩余透明度档位 */
+.light-theme .bg-slate-900\/20 { background-color: #f4f6f9 !important; }
+.light-theme .bg-slate-800\/30 { background-color: #eef1f5 !important; }
+
+/* 彩色透明底徽章 15% 档位（NumerologyPanel 三栏同域高亮） */
+.light-theme .bg-amber-950\/15 { background-color: rgba(217, 119, 6, 0.10) !important; }
+.light-theme .bg-indigo-950\/15 { background-color: rgba(99, 102, 241, 0.10) !important; }
+
+/* 深色任意值徽章（CalibrationDashboard 未通过评级徽章） */
+.light-theme .bg-\[\#200a0a\] { background-color: rgba(220, 38, 38, 0.14) !important; }
+
+/* 校勘考评文本卡（bg-black/30 全库唯一使用处，非遮罩） */
+.light-theme .bg-black\/30 { background-color: #eef1f5 !important; }
+
+/* 彩色边框剩余档位（amber-900/30、amber-950/15、indigo-950/15、violet-800/40、slate-700/40） */
+.light-theme .border-amber-900\/30,
+.light-theme .border-amber-950\/15 { border-color: rgba(217, 119, 6, 0.4) !important; }
+.light-theme .border-indigo-950\/15 { border-color: rgba(99, 102, 241, 0.35) !important; }
+.light-theme .border-violet-800\/40 { border-color: rgba(124, 58, 237, 0.4) !important; }
+.light-theme .border-slate-700\/40 { border-color: var(--border-subtle) !important; }
+
+/* ===== RichTextEditor / RichTextRenderer（D1 TipTap 富文本）=====
+   内容区样式：编辑器（.rte-content .ProseMirror）与只读渲染（.rte-render）共用；
+   全部取语义变量，深浅主题自动适配；图片选中/placeholder 为 TipTap 约定类。 */
+.rte-content .ProseMirror,
+.rte-render {
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.75;
+  word-break: break-word;
+}
+
+.rte-content .ProseMirror {
+  outline: none;
+  padding: 0.35rem 0.25rem;
+  min-height: 40px;
+}
+
+.rte-content .ProseMirror p,
+.rte-render p { margin: 0.45em 0; }
+
+.rte-content .ProseMirror h1,
+.rte-render h1 { margin: 0.7em 0 0.35em; font-size: 1.45em; font-weight: 700; color: var(--text-primary); }
+.rte-content .ProseMirror h2,
+.rte-render h2 { margin: 0.65em 0 0.3em; font-size: 1.25em; font-weight: 600; }
+.rte-content .ProseMirror h3,
+.rte-render h3 { margin: 0.6em 0 0.25em; font-size: 1.1em; font-weight: 600; }
+
+.rte-content .ProseMirror ul,
+.rte-render ul { list-style: disc; padding-left: 1.5em; margin: 0.45em 0; }
+.rte-content .ProseMirror ol,
+.rte-render ol { list-style: decimal; padding-left: 1.5em; margin: 0.45em 0; }
+.rte-content .ProseMirror li,
+.rte-render li { margin: 0.2em 0; }
+
+.rte-content .ProseMirror blockquote,
+.rte-render blockquote {
+  margin: 0.5em 0;
+  padding: 0.1em 0.8em;
+  border-left: 3px solid var(--accent);
+  background: rgba(217, 119, 6, 0.06);
+  color: var(--text-secondary);
+  border-radius: 0 4px 4px 0;
+}
+
+.rte-content .ProseMirror a,
+.rte-render a { color: var(--accent-strong); text-decoration: underline; }
+
+.rte-content .ProseMirror img,
+.rte-render img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin: 0.3em 0;
+  vertical-align: middle;
+}
+
+.rte-content .ProseMirror img.ProseMirror-selectednode {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 1px;
+}
+
+.rte-content .ProseMirror hr,
+.rte-render hr { border: none; border-top: 1px solid var(--border-subtle); margin: 0.8em 0; }
+
+.rte-content .ProseMirror code,
+.rte-render code {
+  background: rgba(99, 102, 241, 0.15);
+  color: #a5b4fc;
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.92em;
+}
+
+/* TipTap Placeholder 扩展空态占位 */
+.rte-content .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--text-muted);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* light 主题兜底：rte 容器/工具栏的深色细分类不在既有覆盖列表 */
+.light-theme .rte-content { background-color: #eef1f5 !important; }
+.light-theme .rte-content .bg-slate-900\/50,
+.light-theme .rte-content .bg-slate-900\/40,
+.light-theme .rte-content .bg-slate-900\/60 { background-color: #e2e8f0 !important; }
+.light-theme .rte-content .bg-slate-950\/70 { background-color: #ffffff !important; }
+.light-theme .rte-content .bg-slate-800\/90,
+.light-theme .rte-content .bg-slate-800\/60 { background-color: #d1d7e0 !important; }
+.light-theme .rte-content .hover\:bg-slate-800\/60:hover { background-color: #c8ced8 !important; }
+.light-theme .rte-content .text-amber-400 { color: #b45309 !important; }
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  /* B4392：这里原本只写 Geist + 通用 sans ⇒ 中文落到 Arial 一类，与主题栈不一致 */
+  --font-sans: 'Geist Variable', "Outfit", "Inter", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  /* 暗色模式与 :root 默认一致（项目默认暗色，.dark 供 shadcn dark: 变体使用） */
+  --background: #02040a;
+  --foreground: #f8fafc;
+  --card: rgba(7, 11, 26, 0.6);
+  --card-foreground: #f8fafc;
+  --popover: #0f0f23;
+  --popover-foreground: #f8fafc;
+  --primary: #d97706;
+  --primary-foreground: #1a1206;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #d97706;
+  --accent-foreground: #1a1206;
+  --destructive: #f87171;
+  --border: rgba(148, 163, 184, 0.18);
+  --input: rgba(148, 163, 184, 0.25);
+  --ring: rgba(217, 119, 6, 0.5);
+  --chart-1: #f59e0b;
+  --chart-2: #6366f1;
+  --chart-3: #4ade80;
+  --chart-4: #f87171;
+  --chart-5: #38bdf8;
+  --sidebar: #0b1020;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #d97706;
+  --sidebar-primary-foreground: #1a1206;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f8fafc;
+  --sidebar-border: rgba(148, 163, 184, 0.18);
+  --sidebar-ring: rgba(217, 119, 6, 0.5);
+}
+
+@layer base {
+  /* 全局 border 颜色不注入：项目组件自带 border-theme 语义色，避免覆盖 */
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ===== Q3: 常驻氛围层与视觉增强（打开任意页面立即可感知的 UI 升级） ===== */
+
+/* 应用级氛围背景：三团径向渐变光晕（紫金蓝），替代纯黑底 */
+.app-root {
+  position: relative;
+  z-index: 0;
+  background-image:
+    radial-gradient(1200px 520px at 12% -8%, rgba(99, 102, 241, 0.14), transparent 60%),
+    radial-gradient(1100px 620px at 108% 18%, rgba(217, 119, 6, 0.09), transparent 55%),
+    radial-gradient(900px 520px at 50% 118%, rgba(56, 189, 248, 0.07), transparent 60%);
+}
+
+/* 顶栏玻璃渐变 + 底部琥珀辉光描边 */
+.topbar-gradient {
+  background: linear-gradient(90deg, rgba(16, 16, 38, 0.94), rgba(22, 17, 42, 0.9) 50%, rgba(10, 10, 26, 0.94));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 -1px 0 rgba(217, 119, 6, 0.12),
+    0 1px 0 rgba(217, 119, 6, 0.18),
+    0 10px 26px -14px rgba(0, 0, 0, 0.7);
+}
+
+/* 琥珀渐变标题文字（顶栏命主信息等） */
+.text-gradient-amber {
+  background: linear-gradient(92deg, #fbbf24, #f59e0b 40%, #d97706 75%, #f59e0b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 侧导航激活项：琥珀左边条 + 渐变底 + 光晕 */
+.nav-item-active {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.18), rgba(217, 119, 6, 0.05) 72%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent), 0 0 14px rgba(217, 119, 6, 0.14);
+}
+.nav-item-active .nav-icon {
+  color: var(--accent-strong);
+  filter: drop-shadow(0 0 6px rgba(217, 119, 6, 0.55));
+}
+
+/* 主内容区网格氛围层（配合 .app-root 渐变背景） */
+.main-grid-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse 85% 62% at 50% 0%, black 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 62% at 50% 0%, black 30%, transparent 78%);
+  pointer-events: none;
+}
+
+/* 主操作按钮辉光（计算/评估类） */
+.btn-glow {
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.35), 0 0 18px rgba(217, 119, 6, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: box-shadow 0.25s ease, transform 0.15s ease, filter 0.2s ease;
+}
+.btn-glow:hover {
+  box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.55), 0 0 28px rgba(217, 119, 6, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+/* 结果卡片 hover 抬升 */
+.card-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  border-color: rgba(217, 119, 6, 0.35);
+  box-shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(217, 119, 6, 0.22);
+}
+
+/* 面板入场微动画（AnimatePresence 之外的二次增强，深于 0.18s 淡入） */
+@keyframes panel-rise {
+  from { opacity: 0; transform: translateY(10px) scale(0.992); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.panel-entrance { animation: panel-rise 0.3s ease-out both; }
+
+/* 加载进度条辉光 */
+.progress-glow { box-shadow: 0 0 12px rgba(217, 119, 6, 0.55); }
+
+/* 蓝色主操作按钮辉光（门店评估等 blue→indigo 渐变按钮） */
+.btn-glow-blue {
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.45), 0 0 20px rgba(99, 102, 241, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+}
+.btn-glow-blue:hover {
+  box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.65), 0 0 30px rgba(99, 102, 241, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-1px);
+}
+
+/* ===== Q3 浅色主题覆盖：氛围层压淡、玻璃层换白 ===== */
+.light-theme .app-root {
+  background-image:
+    radial-gradient(1200px 520px at 12% -8%, rgba(99, 102, 241, 0.09), transparent 60%),
+    radial-gradient(1100px 620px at 108% 18%, rgba(217, 119, 6, 0.07), transparent 55%);
+}
+.light-theme .topbar-gradient {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96), rgba(248, 249, 252, 0.93) 50%, rgba(244, 245, 247, 0.96));
+  box-shadow: inset 0 -1px 0 rgba(217, 119, 6, 0.12), 0 1px 0 rgba(217, 119, 6, 0.2), 0 6px 16px -12px rgba(15, 23, 42, 0.18);
+}
+.light-theme .text-gradient-amber {
+  background: linear-gradient(92deg, #b45309, #d97706 45%, #92400e 78%, #d97706);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.light-theme .nav-item-active {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.15), rgba(217, 119, 6, 0.04) 72%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.light-theme .main-grid-atmosphere {
+  background-image:
+    linear-gradient(rgba(100, 116, 139, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 116, 139, 0.09) 1px, transparent 1px);
+}
+/* ===== 全局显示设置（UISettingsPanel）：强调色变量消费点 =====
+   --accent 由 useUISettings 注入到 <html> 内联样式（默认 #d97706 琥珀金）；
+   .accent-ico / .accent-text 供高可见消费点（顶栏主题图标/加载转圈等）取用。 */
+.accent-ico { color: var(--accent, #d97706) !important; }
+.accent-text { color: var(--accent, #d97706) !important; }
+.accent-border { border-color: var(--accent, #d97706) !important; }
+.accent-bg { background-color: var(--accent, #d97706) !important; }

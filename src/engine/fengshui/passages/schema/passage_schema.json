@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FengshuiPassageCollection",
+  "description": "风水古籍条文集合 — JSON源文件格式",
+  "type": "object",
+  "required": ["meta", "passages"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "古籍元数据",
+      "required": ["source", "author", "dynasty", "school"],
+      "properties": {
+        "source": { "type": "string", "description": "古籍名称" },
+        "author": { "type": "string", "description": "作者" },
+        "dynasty": { "type": "string", "description": "朝代" },
+        "school": { "type": "string", "description": "所属流派", "enum": ["形势派", "理气派", "三合派", "三元派", "玄空派", "八宅派", "综合"] },
+        "sourceUrl": { "type": "string", "format": "uri", "description": "原文可验证URL" },
+        "description": { "type": "string", "description": "简要介绍" },
+        "lastVerified": { "type": "string", "format": "date", "description": "最后校验日期" }
+      }
+    },
+    "passages": {
+      "type": "array",
+      "description": "条文列表",
+      "items": { "$ref": "#/definitions/Passage" }
+    }
+  },
+  "definitions": {
+    "Passage": {
+      "type": "object",
+      "required": ["id", "text", "sourceVerification"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z]{2,6}_\\d{3,4}$", "description": "条文唯一ID (如 ZS_001)" },
+        "text": { "type": "string", "minLength": 2, "description": "原文" },
+        "chapter": { "type": "string", "description": "章节" },
+        "sourceVerification": {
+          "type": "string",
+          "enum": ["verified_original", "paraphrased", "inferred", "modern_composition"],
+          "description": "来源验证等级"
+        },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "关键词标签"
+        },
+        "rule": { "$ref": "#/definitions/PassageRule" }
+      }
+    },
+    "PassageRule": {
+      "type": "object",
+      "description": "从条文中提取的可执行评分规则",
+      "required": ["dimension", "condition", "effect", "applicableTo"],
+      "properties": {
+        "dimension": {
+          "type": "string",
+          "enum": ["dragon", "sand", "water", "xue", "facing", "overall"]
+        },
+        "condition": { "$ref": "#/definitions/PassageCondition" },
+        "effect": { "$ref": "#/definitions/PassageEffect" },
+        "applicableTo": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["yin", "yang"] }
+        }
+      }
+    },
+    "PassageCondition": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["keyword_present", "score_range", "feature_match", "direction_match", "negation", "always"]
+        },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "dimension": { "type": "string" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "directions": { "type": "array", "items": { "type": "string" } },
+        "condition": { "$ref": "#/definitions/PassageCondition" }
+      }
+    },
+    "PassageEffect": {
+      "type": "object",
+      "required": ["scoreDelta", "confidence", "aspect"],
+      "properties": {
+        "scoreDelta": { "type": "number", "minimum": -10, "maximum": 10 },
+        "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+        "aspect": { "type": "string" },
+        "recommendation": { "type": "string" }
+      }
+    }
+  }
+}

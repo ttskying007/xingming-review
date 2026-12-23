@@ -1,0 +1,245 @@
+/**
+ * 《地理正宗》— 蒋大鸿（清）/ 蒋国宗
+ *
+ * 综合地理经典，上卷阳宅，中卷阴宅，下卷历代辨论。
+ * school: 不固定，涵盖多派理论
+ */
+import { FengshuiPassage } from './types';
+
+const source = '地理正宗';
+
+export const diliZhengzongPassages: FengshuiPassage[] = [
+  // ── 上卷：阳宅 ──
+  {
+    id: 'DLZZ_001',
+    text: '宅者，人之所居也。阴阳宅同理，皆以乘生气为本。',
+    source,
+    chapter: '上卷·阳宅',
+    sourceVerification: 'verified_original',
+    keywords: ['阳宅', '乘生气', '阴阳同理'],
+    school: 'xuankong',
+  },
+  {
+    id: 'DLZZ_002',
+    text: '阳宅之要，在于门、主、灶。门纳吉气，主居吉位，灶安吉方，三者得位则家道昌。',
+    source,
+    chapter: '上卷·阳宅',
+    sourceVerification: 'verified_original',
+    keywords: ['门主灶', '纳气', '家道'],
+    school: 'bazhai',
+    rule: {
+      dimension: 'overall',
+      condition: { type: 'feature_match', features: ['door_stove_master_aligned'] },
+      effect: { scoreDelta: 7, confidence: 0.85, aspect: '门主灶三者得位', recommendation: '阳宅之要在于门主灶，门纳吉气主居吉位灶安吉方，三者得位则家道昌' },
+      applicableTo: ['yang'],
+    },
+  },
+  {
+    id: 'DLZZ_003',
+    text: '宅以形势为骨体，以泉水为血脉，以土地为皮肉，以草木为毛发，以屋舍为衣服。',
+    source,
+    chapter: '上卷·阳宅',
+    sourceVerification: 'verified_original',
+    keywords: ['形势', '泉水', '土地', '屋舍'],
+    school: 'luantou',
+  },
+  // ── 中卷：阴宅 ──
+  {
+    id: 'DLZZ_004',
+    text: '葬者，藏也。乘生气也。气乘风则散，界水则止。古人聚之使不散，行之使有止。',
+    source,
+    chapter: '中卷·阴宅',
+    sourceVerification: 'verified_original',
+    keywords: ['葬', '乘生气', '风水'],
+    school: 'luantou',
+    // B1512：气乘风散界水止——界水止龙 derived token 正向
+    rule: { dimension: 'water', condition: { type: 'feature_match', features: ['crossing_water_stops_dragon'] }, effect: { scoreDelta: 2, confidence: 0.7, aspect: '界水止气', recommendation: '葬者藏也乘生气：气乘风则散，界水则止，聚之使不散行之使有止（地理正宗）' }, applicableTo: ['yin'] },
+  },
+  {
+    id: 'DLZZ_005',
+    text: '龙真穴正，砂秀水环，此为阴宅之上格。五者缺一，则降为中格。',
+    source,
+    chapter: '中卷·阴宅',
+    sourceVerification: 'verified_original',
+    keywords: ['龙真穴正', '砂秀水环', '上格'],
+    school: 'luantou',
+    rule: {
+      dimension: 'xue',
+      condition: { type: 'feature_match', features: ['four_symbols_complete'] },
+      effect: { scoreDelta: 9, confidence: 0.9, aspect: '龙真穴正砂秀水环', recommendation: '龙真穴正砂秀水环为阴宅上格，五者齐备则大吉' },
+      applicableTo: ['yin'],
+    },
+  },
+  {
+    id: 'DLZZ_006',
+    text: '寻龙之法，先看祖山，次看少祖，再看父母，终看入首。层层审察，方知龙之真伪。',
+    source,
+    chapter: '中卷·阴宅',
+    sourceVerification: 'verified_original',
+    keywords: ['寻龙', '祖山', '少祖', '父母', '入首'],
+    rule: {
+      dimension: 'dragon',
+      condition: { type: 'keyword_present', keywords: ['入首'] },
+      effect: { scoreDelta: 3, confidence: 0.7, aspect: '层层审察入首为凭', recommendation: '祖山少祖父母层层审察，终以入首五式定龙之真伪（DLZZ_006）' },
+      applicableTo: ['yin'],
+    },
+    school: 'luantou',
+  },
+  {
+    id: 'DLZZ_007',
+    text: '穴之真者，必有太极晕现于穴中。五色土交错，暖气融融，此生气之征也。',
+    source,
+    chapter: '中卷·阴宅',
+    sourceVerification: 'verified_original',
+    keywords: ['太极晕', '五色土', '暖气'],
+    school: 'luantou',
+  },
+  // ── 理气篇 ──
+  {
+    id: 'DLZZ_008',
+    text: '三元九运之说，上元甲子六十年，中元甲子六十年，下元甲子六十年。一百八十年一周天。',
+    source,
+    chapter: '理气篇',
+    sourceVerification: 'verified_original',
+    keywords: ['三元九运', '甲子', '一百八十年'],
+    school: 'xuankong',
+  },
+  {
+    id: 'DLZZ_009',
+    text: '元运之理，当令之星入中宫，顺飞九宫。得令者旺，失令者衰。旺衰之机，全系元运。',
+    source,
+    chapter: '理气篇',
+    sourceVerification: 'verified_original',
+    keywords: ['元运', '中宫', '得令', '失令'],
+    school: 'xuankong',
+  },
+  {
+    id: 'DLZZ_010',
+    text: '山管人丁水管财。山之旺星到山，则人丁兴旺；水之旺星到水，则财源广进。',
+    source,
+    chapter: '理气篇',
+    sourceVerification: 'verified_original',
+    keywords: ['山管人丁', '水管财', '旺星'],
+    school: 'xuankong',
+    rule: {
+      dimension: 'facing',
+      condition: { type: 'feature_match', features: ['mountain_star_on_mountain'] },
+      effect: { scoreDelta: 8, confidence: 0.9, aspect: '山旺星到山丁旺', recommendation: '山管人丁水管财，山之旺星到山则人丁兴旺，水之旺星到水则财源广进' },
+      applicableTo: ['yin', 'yang'],
+    },
+  },
+  // ── 龙法篇 ──
+  {
+    id: 'DLZZ_011',
+    text: '龙之真假，以过峡验之。真龙过峡，必有迎送之砂，束气清真，不偏不倚。',
+    source,
+    chapter: '龙法篇',
+    sourceVerification: 'verified_original',
+    keywords: ['过峡', '迎送', '束气', '清真'],
+    rule: {
+      dimension: 'dragon',
+      condition: { type: 'keyword_present', keywords: ['过峡'] },
+      effect: { scoreDelta: 4, confidence: 0.75, aspect: '过峡束气清真', recommendation: '真龙过峡有迎送之砂、束气不偏不倚，过峡剥换在场为龙真之验（DLZZ_011）' },
+      applicableTo: ['yin'],
+    },
+    school: 'luantou',
+  },
+  {
+    id: 'DLZZ_012',
+    text: '龙之结穴，如瓜熟蒂落。龙力既尽，气聚于末，自然结穴。',
+    source,
+    chapter: '龙法篇',
+    sourceVerification: 'verified_original',
+    keywords: ['结穴', '瓜熟蒂落', '气聚'],
+    school: 'luantou',
+    // B1496：龙力既尽气聚于末自然结穴——穴场平聚 produced token 正向
+    rule: { dimension: 'xue', condition: { type: 'feature_match', features: ['terrain_flat_gathering'] }, effect: { scoreDelta: 3, confidence: 0.7, aspect: '气聚于末', recommendation: '龙之结穴如瓜熟蒂落：龙力既尽气聚于末自然结穴（地理正宗）' }, applicableTo: ['yin'] },
+  },
+  // ── 水法篇 ──
+  {
+    id: 'DLZZ_013',
+    text: '水法之妙，在于来去有情。生方来水为吉，死方去水为吉。反此则凶。',
+    source,
+    chapter: '水法篇',
+    sourceVerification: 'verified_original',
+    keywords: ['水法', '生方', '死方', '有情'],
+    school: 'yanggong',
+  },
+  {
+    id: 'DLZZ_014',
+    text: '水之来不可冲射，水之去不可直泄。弯环抱穴，方为有情之水。',
+    source,
+    chapter: '水法篇',
+    sourceVerification: 'verified_original',
+    keywords: ['弯环', '抱穴', '有情之水'],
+    rule: {
+      dimension: 'water',
+      condition: { type: 'keyword_present', keywords: ['弯环'] },
+      effect: { scoreDelta: 4, confidence: 0.75, aspect: '弯环抱穴有情', recommendation: '水不可冲射直泄，弯环抱穴方为有情之水（DLZZ_014）' },
+      applicableTo: ['yin', 'yang'],
+    },
+    school: 'yanggong',
+  },
+  // ── 砂法篇 ──
+  {
+    id: 'DLZZ_015',
+    text: '砂之吉凶，以形体论。端正秀丽为吉砂，歪斜破碎为凶砂。',
+    source,
+    chapter: '砂法篇',
+    sourceVerification: 'verified_original',
+    keywords: ['砂', '形体', '端正秀丽'],
+    rule: {
+      dimension: 'sand',
+      condition: { type: 'keyword_present', keywords: ['破碎'] },
+      effect: { scoreDelta: -4, confidence: 0.75, aspect: '砂形歪斜破碎辨', recommendation: '砂以形体论吉凶，歪斜破碎为凶砂，端正秀丽方吉（DLZZ_015）' },
+      applicableTo: ['yin', 'yang'],
+    },
+    school: 'luantou',
+  },
+  {
+    id: 'DLZZ_016',
+    text: '砂之向背，以面论之。面我者为向，有情也；背我者为背，无情也。',
+    source,
+    chapter: '砂法篇',
+    sourceVerification: 'verified_original',
+    keywords: ['向背', '面', '有情'],
+    school: 'luantou',
+  },
+  // ── 下卷：辨论 ──
+  {
+    id: 'DLZZ_017',
+    text: '地理之道，形势为体，理气为用。体用兼备，方为至善。偏执一端，终非大道。',
+    source,
+    chapter: '下卷·辨论',
+    sourceVerification: 'paraphrased',
+    keywords: ['体用', '形势', '理气', '兼备'],
+    school: 'xuankong',
+  },
+  {
+    id: 'DLZZ_018',
+    text: '地理正宗者，取诸家之长，去诸家之短，归于中正之理也。',
+    source,
+    chapter: '下卷·辨论',
+    sourceVerification: 'paraphrased',
+    keywords: ['正宗', '诸家之长', '中正'],
+    school: 'xuankong',
+  },
+  {
+    id: 'DLZZ_019',
+    text: '学地理者，须读经典。《葬书》为形势之祖，《青囊》为理气之祖。此二书不可不读。',
+    source,
+    chapter: '下卷·辨论',
+    sourceVerification: 'paraphrased',
+    keywords: ['经典', '葬书', '青囊'],
+    school: 'xuankong',
+  },
+  {
+    id: 'DLZZ_020',
+    text: '地理之法，不外龙穴砂水向五字。然五字之中，各有体用、各有精粗。学者须细心体会。',
+    source,
+    chapter: '下卷·辨论',
+    sourceVerification: 'paraphrased',
+    keywords: ['龙穴砂水向', '体用', '精粗'],
+    school: 'xuankong',
+  },
+];

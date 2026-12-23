@@ -1,0 +1,69 @@
+[
+  {
+    "id": "ziwei-doushu-gold-1988-10-08",
+    "attribution": "Renhuai123/ziwei-doushu scripts/regression/natal-dual-sihua-same-palace.test.ts（MIT）",
+    "input": {
+      "solar": {
+        "year": 1988,
+        "month": 10,
+        "day": 8,
+        "hour": 7
+      },
+      "gender": "male"
+    },
+    "expect": {
+      "sihua": {
+        "lu": "贪狼",
+        "quan": "太阴",
+        "ke": "右弼",
+        "ji": "天机"
+      },
+      "starPalaces": {
+        "天机": "命宫",
+        "太阴": "命宫",
+        "贪狼": "父母",
+        "右弼": "父母"
+      }
+    }
+  },
+  {
+    "id": "ziwei-doushu-gold-hongluan-1974-01-28",
+    "attribution": "Renhuai123/ziwei-doushu scripts/regression/hongluan-tianxi.test.ts（MIT）",
+    "input": {
+      "solar": {
+        "year": 1974,
+        "month": 1,
+        "day": 28,
+        "hour": 11
+      },
+      "gender": "male"
+    },
+    "expect": {
+      "starBranches": {
+        "红鸾": "丑",
+        "天喜": "未"
+      }
+    }
+  },
+  {
+    "id": "ziwei-doushu-gold-shier-shen-2020",
+    "attribution": "Renhuai123/ziwei-doushu scripts/regression/shier-shen.test.ts（MIT）；仅取不与本仓命名冲突的三星",
+    "input": {
+      "solar": {
+        "year": 2020,
+        "month": 6,
+        "day": 15,
+        "hour": 6
+      },
+      "gender": "male"
+    },
+    "expect": {
+      "starBranches": {
+        "将星": "子",
+        "岁建": "子",
+        "龙德": "未"
+      }
+    },
+    "knownDifference": "外部岁前第六位为『岁破』，本仓为『大耗』（同位午宫）；命名口径差异，待裁定，未用本 case 断言"
+  }
+]

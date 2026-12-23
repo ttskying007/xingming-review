@@ -1,0 +1,307 @@
+[
+ {
+  "file": "kaiyuan_zhanjing",
+  "title": "开元占经",
+  "chars": 647776
+ },
+ {
+  "file": "sanming_tonghui",
+  "title": "三命通会",
+  "chars": 465120
+ },
+ {
+  "file": "renzi_xuzhi",
+  "title": "人子须知",
+  "chars": 374500
+ },
+ {
+  "file": "xingxue_dacheng",
+  "title": "星学大成",
+  "chars": 346276
+ },
+ {
+  "file": "xieli_bianfang",
+  "title": "钦定协纪辨方书",
+  "chars": 267834
+ },
+ {
+  "file": "zhangguo_xingzong",
+  "title": "张果星宗",
+  "chars": 193227
+ },
+ {
+  "file": "wuxing_jingji",
+  "title": "五行精纪",
+  "chars": 189948
+ },
+ {
+  "file": "shenfeng_tongkao",
+  "title": "神峰通考",
+  "chars": 154170
+ },
+ {
+  "file": "ditiansui_chanwei",
+  "title": "滴天髓阐微",
+  "chars": 136338
+ },
+ {
+  "file": "yisi_zhan",
+  "title": "乙巳占",
+  "chars": 135172
+ },
+ {
+  "file": "qianli_minggao",
+  "title": "千里命稿",
+  "chars": 107113
+ },
+ {
+  "file": "lingtai_miyuan",
+  "title": "灵台秘苑",
+  "chars": 84577
+ },
+ {
+  "file": "wuxing_dayi",
+  "title": "五行大义",
+  "chars": 82034
+ },
+ {
+  "file": "huangji_jingshi",
+  "title": "皇极经世",
+  "chars": 72176
+ },
+ {
+  "file": "shanyang_zhimi",
+  "title": "山洋指迷原本",
+  "chars": 63386
+ },
+ {
+  "file": "yuanhai_ziping",
+  "title": "渊海子平",
+  "chars": 56877
+ },
+ {
+  "file": "xingli_kaoyuan",
+  "title": "御定星历考原",
+  "chars": 56189
+ },
+ {
+  "file": "mingli_tanyuan",
+  "title": "命理探源",
+  "chars": 53060
+ },
+ {
+  "file": "hongnang_jing",
+  "title": "红囊经",
+  "chars": 36657
+ },
+ {
+  "file": "qiongtong_baojian",
+  "title": "穷通宝鉴",
+  "chars": 33085
+ },
+ {
+  "file": "hanlong_yilong_zangfa",
+  "title": "撼龙经疑龙经葬法倒杖",
+  "chars": 30442
+ },
+ {
+  "file": "luoluzi_fuzhu",
+  "title": "珞琭子赋注",
+  "chars": 30277
+ },
+ {
+  "file": "yanqin_tongzan",
+  "title": "演禽通纂",
+  "chars": 30192
+ },
+ {
+  "file": "pingsha_yuchi",
+  "title": "平砂玉尺经",
+  "chars": 30025
+ },
+ {
+  "file": "dili_bianzheng",
+  "title": "地理辨正",
+  "chars": 28604
+ },
+ {
+  "file": "dili_bianhuo",
+  "title": "地理辨惑",
+  "chars": 28538
+ },
+ {
+  "file": "ziping_zhenquan",
+  "title": "子平真诠评注",
+  "chars": 28255
+ },
+ {
+  "file": "lingcheng_jingyi",
+  "title": "灵城精义",
+  "chars": 27650
+ },
+ {
+  "file": "tianyuan_wuge",
+  "title": "天元五歌",
+  "chars": 26972
+ },
+ {
+  "file": "hanlong_jing",
+  "title": "撼龙经",
+  "chars": 26610
+ },
+ {
+  "file": "tianyu_jing",
+  "title": "天玉经",
+  "chars": 26313
+ },
+ {
+  "file": "sanming_dimi",
+  "title": "三命指迷赋",
+  "chars": 25525
+ },
+ {
+  "file": "huangji_waipian",
+  "title": "皇极经世观物外篇衍义",
+  "chars": 23585
+ },
+ {
+  "file": "rudian_yan",
+  "title": "入地眼全书",
+  "chars": 19174
+ },
+ {
+  "file": "cuiguan_pian",
+  "title": "催官篇",
+  "chars": 18712
+ },
+ {
+  "file": "lantai_miaoxuan",
+  "title": "兰台妙选",
+  "chars": 18429
+ },
+ {
+  "file": "qinxing_yijian",
+  "title": "禽星易见",
+  "chars": 17572
+ },
+ {
+  "file": "qianyuan_mizhi",
+  "title": "乾元秘旨",
+  "chars": 16874
+ },
+ {
+  "file": "yuzhao_dingzhen",
+  "title": "玉照定真经",
+  "chars": 16358
+ },
+ {
+  "file": "tianyu_jing_wp",
+  "title": "天玉经外篇",
+  "chars": 16327
+ },
+ {
+  "file": "yuzhao_shenying",
+  "title": "玉照神应真经",
+  "chars": 15896
+ },
+ {
+  "file": "zang_shu",
+  "title": "葬书",
+  "chars": 15574
+ },
+ {
+  "file": "zhai_fa_juyu",
+  "title": "宅法举隅",
+  "chars": 14264
+ },
+ {
+  "file": "dili_gujing",
+  "title": "地理古镜歌",
+  "chars": 10925
+ },
+ {
+  "file": "yilong_jing",
+  "title": "疑龙经",
+  "chars": 10838
+ },
+ {
+  "file": "zangfa_daozhang",
+  "title": "葬法倒杖",
+  "chars": 7570
+ },
+ {
+  "file": "zhai_jing",
+  "title": "宅经",
+  "chars": 7201
+ },
+ {
+  "file": "fawei_lun",
+  "title": "发微论",
+  "chars": 4315
+ },
+ {
+  "file": "yuetan_fu",
+  "title": "月谈赋",
+  "chars": 4241
+ },
+ {
+  "file": "yangzhai_zhinan",
+  "title": "阳宅指南",
+  "chars": 3093
+ },
+ {
+  "file": "pingsha_bianwei",
+  "title": "平沙玉尺辨伪总括歌",
+  "chars": 3074
+ },
+ {
+  "file": "xushi_luoluzi",
+  "title": "徐氏珞琭子赋注",
+  "chars": 2867
+ },
+ {
+  "file": "qingnang_xu",
+  "title": "青囊序",
+  "chars": 2505
+ },
+ {
+  "file": "mingli_zhengzong",
+  "title": "命理正宗",
+  "chars": 1655
+ },
+ {
+  "file": "qingnang_aoyu",
+  "title": "青囊奥语",
+  "chars": 1651
+ },
+ {
+  "file": "qingwu_jing",
+  "title": "青乌经",
+  "chars": 1533
+ },
+ {
+  "file": "xingming_zongkuo",
+  "title": "星命总括",
+  "chars": 21317
+ },
+ {
+  "file": "xingming_suyuan",
+  "title": "星命溯源",
+  "chars": 32991
+ },
+ {
+  "file": "lixuzhong_mingshu",
+  "title": "李虚中命书",
+  "chars": 26575
+ },
+ {
+  "file": "luoluzi_zhu",
+  "title": "珞琭子三命消息赋注",
+  "chars": 25753
+ },
+ {
+  "file": "ziwei_doushu_quanshu",
+  "title": "紫微斗数全书",
+  "chars": 109210
+ }
+]

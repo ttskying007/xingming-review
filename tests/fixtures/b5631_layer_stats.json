@@ -1,0 +1,613 @@
+{
+ "pageErrors": [],
+ "stats": {
+  "layers": {
+   "terrain": {
+    "children": 1,
+    "objects": 1,
+    "visible": true
+   },
+   "dragonVeins": {
+    "children": 45,
+    "objects": 45,
+    "visible": true
+   },
+   "xuePoints": {
+    "children": 12,
+    "objects": 12,
+    "visible": true
+   },
+   "fourSymbols": {
+    "children": 20,
+    "objects": 20,
+    "visible": true
+   },
+   "water": {
+    "children": 14,
+    "objects": 14,
+    "visible": true
+   },
+   "compass": {
+    "children": 2,
+    "objects": 3,
+    "visible": false
+   },
+   "compassClassic": {
+    "children": 12,
+    "objects": 12,
+    "visible": false
+   },
+   "qiParticles": {
+    "children": 1,
+    "objects": 1,
+    "visible": false
+   },
+   "gorges": {
+    "children": 2,
+    "objects": 2,
+    "visible": false
+   },
+   "landmarks": {
+    "children": 57,
+    "objects": 97,
+    "visible": true
+   },
+   "qiField": {
+    "children": 4,
+    "objects": 4,
+    "visible": false
+   },
+   "xueHeatmap": {
+    "children": 1,
+    "objects": 1,
+    "visible": false
+   },
+   "roads": {
+    "children": 26,
+    "objects": 26,
+    "visible": true
+   },
+   "envFeatures": {
+    "children": 0,
+    "objects": 0,
+    "visible": true
+   },
+   "hydrology": {
+    "children": 10,
+    "objects": 10,
+    "visible": true
+   },
+   "depressions": {
+    "children": 4,
+    "objects": 4,
+    "visible": true
+   },
+   "windField": {
+    "children": 8,
+    "objects": 8,
+    "visible": false
+   },
+   "ridgeValley": {
+    "children": 2,
+    "objects": 2,
+    "visible": true
+   },
+   "rain": {
+    "children": 1,
+    "objects": 1,
+    "visible": true
+   },
+   "runoffHeatmap": {
+    "children": 3,
+    "objects": 3,
+    "visible": false
+   },
+   "qiArrows": {
+    "children": 1,
+    "objects": 1,
+    "visible": false
+   },
+   "flowTrails": {
+    "children": 2,
+    "objects": 2,
+    "visible": true
+   },
+   "xingjia": {
+    "children": 5,
+    "objects": 5,
+    "visible": false
+   }
+  },
+  "counters": {
+   "demStreamTubes": 52,
+   "demStreamMeshes": 1,
+   "osmTowersIn": 60,
+   "osmTowersTruncated": 0,
+   "roadsTowersIn": 60,
+   "roadsTowerMeshes": 1,
+   "osmBridgesIn": 4,
+   "osmRailwaysIn": 0,
+   "osmBridgesTruncated": 0,
+   "osmRailwaysTruncated": 0,
+   "osmBridgesDrawn": 4,
+   "osmBridgesDropped": 0,
+   "osmBridgesSinglePoint": 0,
+   "osmRailwaysDrawn": 0,
+   "osmBuildingsIn": 0,
+   "osmBuildingsTruncated": 0,
+   "osmBuildingsDrawn": 0,
+   "osmBuildingMeshes": 0,
+   "hydrologyCellsWithFlow": 30976,
+   "veinWaterVeinsIn": 1,
+   "veinWaterSideCells": 6,
+   "veinWaterSideTraced": 6,
+   "veinWaterSideDropped": 0,
+   "veinWaterPoolMarkers": 1,
+   "flowFieldComputes": 2,
+   "hydrologySeeds": 24,
+   "hydrologyCandidates": 17078,
+   "hydrologyRibbonMeshes": 1,
+   "hydrologySeedsRecovered": 19,
+   "hydrologySeedsDroppedShort": 0,
+   "hydrologySeedsDrawn": 24,
+   "hydrologyRibbons": 25,
+   "hydrologyDroplets": 84,
+   "hydrologyPointsOutOfBbox": 0,
+   "hydrologySegmentsSpikeDropped": 0,
+   "hydrologySegments": 944,
+   "hydrologySteepSegments": 57,
+   "hydrologyMaxSlopeX10": 43,
+   "depressionBasinsDropped": 0,
+   "depressionBasinsIn": 143,
+   "windStreamlinesIn": 13,
+   "windStreamlineTubes": 13,
+   "windStreamlineMeshes": 1,
+   "flowFieldHits": 426,
+   "flowTrailSpanKm": 40.1,
+   "flowTrailDensityMul": 2.5,
+   "flowTrailParticles": 2711,
+   "flowTrailSegments": 2711,
+   "flowTrailWaterParticles": 1549,
+   "flowTrailWindParticles": 1162,
+   "windFieldHidden": 1,
+   "qiArrowsHidden": 1,
+   "xingjiaDrawn": 5,
+   "xingjiaInputs": 5,
+   "qiArrowVeinCandidates": 122179,
+   "ridgeValleyRidges": 14,
+   "ridgeValleyValleys": 4,
+   "ridgeValleyMeshes": 2,
+   "ridgeValleyRidgesIn": 14,
+   "ridgeValleyValleysIn": 4,
+   "advisoryMarksInput": 14,
+   "advisoryMarksTruncated": 0,
+   "advisoryMarksDrawn": 14,
+   "advisoryMarksSkipped": 0,
+   "landmarksInputs": 4,
+   "landmarksUntyped": 0,
+   "labelsMinPxTarget": 13,
+   "markersScaledUp": 77,
+   "markersMinPxTarget": 6,
+   "satZoom": 12,
+   "satTiles": 36,
+   "satCanvas": 1536,
+   "satMPerPx": 26.1,
+   "flowTrailWindSteepCells": 10079,
+   "flowTrailWindDeflectDegAvg": 19.4,
+   "flowTrailRespawns": 64562,
+   "densifyMaxStepDeg": 0.0010233841747293582,
+   "densifyOverLimitSegments": 0,
+   "dragonVeinsIn": 9,
+   "dragonVeinsDrawn": 9,
+   "gorgeLabels": 1,
+   "waterMeasuredBands": 81,
+   "waterBearingLabels": 7,
+   "waterInferredBands": 1,
+   "waterOsmBodies": 81,
+   "waterOsmDropped": 0,
+   "waterOsmBatchMeshes": 1,
+   "roadsTrailIn": 8,
+   "roadsTrailKept": 8,
+   "roadsTrailSkipped": 0,
+   "roadsVehicleIn": 246,
+   "roadsVehicleDropped": 0,
+   "roadsVehicleKept": 246,
+   "roadsVehicleMeshes": 1,
+   "osmBridgeLabels": 4,
+   "mountainLayersUnresolvedMarks": 1,
+   "kaizhangPointsIn": 1,
+   "kaizhangRings": 1,
+   "chumaiUnresolvedMarks": 1,
+   "longgeUnresolvedMarks": 1,
+   "guanguiUnresolvedMarks": 1,
+   "huangQuanDrawn": 1,
+   "liqiRaysDrawn": 5,
+   "sandOrientationLabels": 1,
+   "labelsTotal": 34,
+   "labelsHiddenFar": 0,
+   "labelsHiddenCollision": 23,
+   "labelsVisible": 11,
+   "veinPathDeviationMaxM": 67,
+   "veinPathDeviationCells": 227,
+   "veinPathDeviationMainMaxM": 61,
+   "veinPathDeviationMainP95M": 54,
+   "landmarksDrawn": 97,
+   "totalObjects": 274,
+   "depressionWaterQuads": 8189,
+   "depressionWaterMeshes": 3,
+   "depressionPillars": 143,
+   "depressionPillarsClamped": 0,
+   "coverageGapRects": 0,
+   "waterRenderPaths": 82
+  },
+  "emptyIntended": [],
+  "subEmpty": [],
+  "terrainSkips": 1,
+  "buildMs": {
+   "dragonVeins": 14,
+   "xuePoints": 2,
+   "fourSymbols": 15,
+   "water": 118,
+   "osmWater": 9,
+   "roads": 15,
+   "osmStructures": 15,
+   "ridgeValley": 6,
+   "envFeatures": 0,
+   "xingjia": 1,
+   "coverageGaps": 0,
+   "flowTrails": 0,
+   "hydrology": 39,
+   "depressions": 33,
+   "windField": 72,
+   "compass": 5,
+   "compassClassic": 11,
+   "qiParticles": 2,
+   "landmarks": 45,
+   "liqi": 2,
+   "qiField": 11,
+   "xueHeatmap": 10,
+   "runoffHeatmap": 26,
+   "qiArrows": 60
+  },
+  "buildTotalMs": 511,
+  "buildSubMs": {
+   "windField": {
+    "starts": 3,
+    "streamlines": 38,
+    "markersArrows": 7
+   },
+   "qiArrows": {
+    "flatScan": 0,
+    "mainLoop": 42,
+    "backfill": 17,
+    "instancing": 1
+   }
+  }
+ },
+ "typeHistogram": {
+  "terrain": {
+   "Mesh": 1
+  },
+  "dragonVeins": {
+   "fengshui_annotation": 32,
+   "dragon_vein_tube": 9,
+   "wrapping_ridge": 4
+  },
+  "xuePoints": {
+   "xue": 5,
+   "Mesh": 5,
+   "xue_pulse_ring": 1,
+   "xue_glow": 1
+  },
+  "fourSymbols": {
+   "fourSymbol": 8,
+   "fourSymbol_sector": 4,
+   "Sprite": 4,
+   "Line": 4
+  },
+  "water": {
+   "water_bearing_label": 7,
+   "water_halo_batch": 2,
+   "water_band_batch": 1,
+   "water_arrow_batch": 1,
+   "osm_water_batch": 1,
+   "osm_water_halo_batch": 1,
+   "osm_water_flow": 1
+  },
+  "compass": {
+   "Mesh": 2,
+   "compass_dial": 1,
+   "compass_arrow": 1
+  },
+  "compassClassic": {
+   "Sprite": 8,
+   "compass_divider_batch": 2,
+   "Line": 1,
+   "Mesh": 1
+  },
+  "qiParticles": {
+   "Points": 1
+  },
+  "gorges": {
+   "gorge_instanced": 1,
+   "gorge_label": 1
+  },
+  "landmarks": {
+   "deep_marks:星峰": 10,
+   "liqi_label": 10,
+   "deep_marks:七要": 9,
+   "advisory_flatland_mound": 8,
+   "liqi_ray": 8,
+   "gorge_morph": 4,
+   "advisory_water_confluence": 3,
+   "advisory_two_waters_ridge": 3,
+   "ancestor_pole": 3,
+   "ancestor_flag": 3,
+   "ancestor_halo": 3,
+   "ancestor_label": 3,
+   "feature_label": 3,
+   "deep_marks:入首": 3,
+   "deep_marks:三落": 3,
+   "deep_marks:水口砂": 3,
+   "deep_marks:官鬼禽曜": 3,
+   "watergate_ring": 2,
+   "deep_marks:出脉": 2,
+   "deep_marks:龙格": 2,
+   "deep_marks:理气": 2,
+   "huangquan_ray": 2,
+   "sand_orientation_label": 2,
+   "mountain_layers_unresolved": 1,
+   "mountain_layers_unresolved_label": 1,
+   "mingtang": 1,
+   "mingtang_edge": 1,
+   "mingtang_label": 1,
+   "mingtang_dome": 1,
+   "watergate_label": 1,
+   "feature_shuqi_ball": 1,
+   "kaizhang_ring": 1,
+   "kaizhang_label": 1,
+   "feature_chun_lip": 1,
+   "chumai_unresolved": 1,
+   "longge_unresolved": 1,
+   "guangui_unresolved": 1
+  },
+  "qiField": {
+   "qi_ring": 3,
+   "qi_field": 1
+  },
+  "xueHeatmap": {
+   "xue_heatmap": 1
+  },
+  "roads": {
+   "osm_tower_label": 10,
+   "road_label": 8,
+   "osm_bridge_label": 4,
+   "mountain_trail_batch": 1,
+   "road_batch": 1,
+   "osm_tower_batch": 1,
+   "osm_bridge_batch": 1
+  },
+  "hydrology": {
+   "vein_water_droplet": 3,
+   "water_gate_marker": 2,
+   "vein_water_companion": 1,
+   "vein_water_pool_marker": 1,
+   "hydrology_droplet_batch": 1,
+   "water_gate_label": 1,
+   "hydrology_ribbon_batch": 1
+  },
+  "depressions": {
+   "depression_water_batch": 3,
+   "depression_sink_batch": 1
+  },
+  "windField": {
+   "wind_stop_marker": 4,
+   "wind_particle_batch": 1,
+   "wind_gap_marker": 1,
+   "Mesh": 1,
+   "wind_streamline_batch": 1
+  },
+  "ridgeValley": {
+   "ridge_valley_batch": 2
+  },
+  "rain": {
+   "rain_batch": 1
+  },
+  "runoffHeatmap": {
+   "runoff_heatmap": 3
+  },
+  "qiArrows": {
+   "Mesh": 1
+  },
+  "flowTrails": {
+   "flow_trail_lines": 2
+  },
+  "xingjia": {
+   "xingjia_ring": 5
+  }
+ },
+ "visibility": {
+  "terrain": {
+   "groupVisible": true,
+   "total": 1,
+   "shown": 1,
+   "selfHidden": 0
+  },
+  "dragonVeins": {
+   "groupVisible": true,
+   "total": 45,
+   "shown": 45,
+   "selfHidden": 0
+  },
+  "xuePoints": {
+   "groupVisible": true,
+   "total": 12,
+   "shown": 12,
+   "selfHidden": 0
+  },
+  "fourSymbols": {
+   "groupVisible": true,
+   "total": 20,
+   "shown": 20,
+   "selfHidden": 0
+  },
+  "water": {
+   "groupVisible": true,
+   "total": 14,
+   "shown": 14,
+   "selfHidden": 0
+  },
+  "compass": {
+   "groupVisible": false,
+   "total": 3,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "compassClassic": {
+   "groupVisible": false,
+   "total": 12,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "qiParticles": {
+   "groupVisible": false,
+   "total": 1,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "gorges": {
+   "groupVisible": false,
+   "total": 2,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "landmarks": {
+   "groupVisible": true,
+   "total": 97,
+   "shown": 74,
+   "selfHidden": 23
+  },
+  "qiField": {
+   "groupVisible": false,
+   "total": 4,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "xueHeatmap": {
+   "groupVisible": false,
+   "total": 1,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "roads": {
+   "groupVisible": true,
+   "total": 26,
+   "shown": 26,
+   "selfHidden": 0
+  },
+  "envFeatures": {
+   "groupVisible": true,
+   "total": 0,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "hydrology": {
+   "groupVisible": true,
+   "total": 10,
+   "shown": 10,
+   "selfHidden": 0
+  },
+  "depressions": {
+   "groupVisible": true,
+   "total": 4,
+   "shown": 4,
+   "selfHidden": 0
+  },
+  "windField": {
+   "groupVisible": false,
+   "total": 8,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "ridgeValley": {
+   "groupVisible": true,
+   "total": 2,
+   "shown": 2,
+   "selfHidden": 0
+  },
+  "rain": {
+   "groupVisible": true,
+   "total": 1,
+   "shown": 1,
+   "selfHidden": 0
+  },
+  "runoffHeatmap": {
+   "groupVisible": false,
+   "total": 3,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "qiArrows": {
+   "groupVisible": false,
+   "total": 1,
+   "shown": 0,
+   "selfHidden": 0
+  },
+  "flowTrails": {
+   "groupVisible": true,
+   "total": 2,
+   "shown": 2,
+   "selfHidden": 0
+  },
+  "xingjia": {
+   "groupVisible": false,
+   "total": 5,
+   "shown": 0,
+   "selfHidden": 0
+  }
+ },
+ "topObjects": [
+  {
+   "layer": "dragonVeins",
+   "type": "fengshui_annotation",
+   "n": 32
+  },
+  {
+   "layer": "landmarks",
+   "type": "deep_marks:星峰",
+   "n": 10
+  },
+  {
+   "layer": "landmarks",
+   "type": "liqi_label",
+   "n": 10
+  },
+  {
+   "layer": "roads",
+   "type": "osm_tower_label",
+   "n": 10
+  },
+  {
+   "layer": "dragonVeins",
+   "type": "dragon_vein_tube",
+   "n": 9
+  }
+ ],
+ "kaizhang": {
+  "injectedKaizhang": false,
+  "kaizhangPointsIn": 1,
+  "kaizhangRings": 1
+ },
+ "dataQuality": {
+  "osmDegraded": false,
+  "osmDegradedDetail": null,
+  "osmFailedParts": [],
+  "demSource": "copernicus-gl30",
+  "demEffectiveResolutionM": 227.3
+ },
+ "labelStats": {
+  "sprites": 34,
+  "visible": 11,
+  "nearPairs": 0
+ }
+}

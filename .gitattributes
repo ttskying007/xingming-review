@@ -1,0 +1,12 @@
+# B5012 —— shebang 的 .mjs 必须 LF（CRLF 会让 vitest 报 SyntaxError，B5011）
+# core.autocrlf=true 时 checkout 会把 LF 转成 CRLF ⇒ 必须在 SCM 层钉死这一条。
+*.mjs text eol=lf
+
+# B5069 —— 构建输入必须是 LF（B5012 的同一根因，第二个受害者）
+# `core.autocrlf=true` 下 checkout 会写 CRLF，而新鲜度闸门比的是**工作区字节** ⇒ 同一次提交、checkout 前后
+# sha1 不同 ⇒ 「源码变了」假红（实测 package.json：index 1ba7a40c / 工作区 256c3b90）。
+# 反向也成立：把工作区改回 LF 后 `git status` 又报 M（git 期待 CRLF）—— 两者不能同时满足，只能在 SCM 层钉死。
+# 只钉这两个：`package.json`/`package-lock.json` 是构建输入里**最常被 checkout/工具重写**的，
+# 且当前 index 就是 LF；其余输入（`src/**`、`server.ts`、`index.html`）当前工作区是 CRLF 且与构建一致，动它们会一次性全红。
+package.json text eol=lf
+package-lock.json text eol=lf

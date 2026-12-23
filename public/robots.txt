@@ -1,0 +1,49 @@
+# 星命易学平台 https://xm365.top/
+# B3483：此前 public/ 缺 robots.txt，SPA 兜底把 index.html 当 text/html 返回，
+# Google/Bing 读到的是 HTML → 等同于「无 robots.txt」，且没有 Sitemap 指向。
+
+User-agent: *
+Allow: /
+# 应用接口与后台：不应被抓取索引
+Disallow: /api/
+Disallow: /admin
+Disallow: /*/admin
+# 开发模式产物（防止 dev 误暴露时被抓取；生产构建里这些路径不存在）
+Disallow: /node_modules/
+Disallow: /@vite/
+Disallow: /@react-refresh
+Disallow: /src/
+Disallow: /*.map$
+
+# ── GEO（生成式引擎优化）：明确允许主流 AI 抓取器读取公开页面 ──
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://xm365.top/sitemap.xml

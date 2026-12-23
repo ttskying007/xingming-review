@@ -1,0 +1,313 @@
+[
+  {
+    "id": "fengshui-skill-golden-bazhai-1988",
+    "attribution": "voidforall/fengshui.skill tests/golden/bazhai.txt（MIT）",
+    "input": {
+      "sitting": "酉",
+      "facing": "卯",
+      "ownerBirthYear": 1988,
+      "ownerBirthMonth": 5,
+      "ownerBirthDay": 1,
+      "gender": "male"
+    },
+    "expect": {
+      "schools": {
+        "bazhai": {
+          "houseGua": "兑",
+          "mingGua": "震",
+          "chart.stars": {
+            "北": "祸害",
+            "西南": "天医",
+            "东": "绝命",
+            "东南": "六煞",
+            "西北": "生气",
+            "西": "伏位",
+            "东北": "延年",
+            "南": "五鬼"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fengshui-skill-golden-feixing-8zi",
+    "attribution": "voidforall/fengshui.skill tests/golden/feixing_8_zi.txt（MIT）",
+    "input": {
+      "sitting": "子",
+      "facing": "午",
+      "moveInDate": "2018-09-01",
+      "ownerBirthYear": 1990,
+      "gender": "male"
+    },
+    "expect": {
+      "schools": {
+        "xuankong": {
+          "chart.period": 8,
+          "chart.palaces": {
+            "西北": {
+              "mountainStar": 5,
+              "facingStar": 2
+            },
+            "西": {
+              "mountainStar": 6,
+              "facingStar": 1
+            },
+            "东北": {
+              "mountainStar": 7,
+              "facingStar": 9
+            },
+            "南": {
+              "mountainStar": 8,
+              "facingStar": 8
+            },
+            "中": {
+              "mountainStar": 4,
+              "facingStar": 3
+            },
+            "北": {
+              "mountainStar": 9,
+              "facingStar": 7
+            },
+            "西南": {
+              "mountainStar": 1,
+              "facingStar": 6
+            },
+            "东": {
+              "mountainStar": 2,
+              "facingStar": 5
+            },
+            "东南": {
+              "mountainStar": 3,
+              "facingStar": 4
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fengshui-skill-golden-feixing-genkun",
+    "attribution": "voidforall/fengshui.skill tests/golden/feixing_genkun.txt（MIT）",
+    "input": {
+      "sitting": "艮",
+      "facing": "坤",
+      "moveInYear": 2018,
+      "ownerBirthYear": 1990,
+      "gender": "male"
+    },
+    "expect": {
+      "schools": {
+        "xuankong": {
+          "chart.period": 8,
+          "chart.palaces": {
+            "东南": {
+              "mountainStar": 1,
+              "facingStar": 4
+            },
+            "南": {
+              "mountainStar": 6,
+              "facingStar": 9
+            },
+            "西南": {
+              "mountainStar": 8,
+              "facingStar": 2
+            },
+            "东": {
+              "mountainStar": 9,
+              "facingStar": 3
+            },
+            "中": {
+              "mountainStar": 2,
+              "facingStar": 5
+            },
+            "西": {
+              "mountainStar": 4,
+              "facingStar": 7
+            },
+            "东北": {
+              "mountainStar": 5,
+              "facingStar": 8
+            },
+            "北": {
+              "mountainStar": 7,
+              "facingStar": 1
+            },
+            "西北": {
+              "mountainStar": 3,
+              "facingStar": 6
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fengshui-skill-golden-feixing-9jian",
+    "attribution": "voidforall/fengshui.skill tests/golden/feixing_9_jian.txt（MIT）；兼向未用替卦（下卦）",
+    "input": {
+      "sitting": "子",
+      "facing": "午",
+      "sittingDegree": 7,
+      "moveInYear": 2025,
+      "ownerBirthYear": 1990,
+      "gender": "male"
+    },
+    "expect": {
+      "schools": {
+        "xuankong": {
+          "chart.period": 9,
+          "chart.palaces": {
+            "东南": {
+              "mountainStar": 6,
+              "facingStar": 3
+            },
+            "南": {
+              "mountainStar": 1,
+              "facingStar": 8
+            },
+            "西南": {
+              "mountainStar": 8,
+              "facingStar": 1
+            },
+            "东": {
+              "mountainStar": 7,
+              "facingStar": 2
+            },
+            "中": {
+              "mountainStar": 5,
+              "facingStar": 4
+            },
+            "西": {
+              "mountainStar": 3,
+              "facingStar": 6
+            },
+            "东北": {
+              "mountainStar": 2,
+              "facingStar": 7
+            },
+            "北": {
+              "mountainStar": 9,
+              "facingStar": 9
+            },
+            "西北": {
+              "mountainStar": 4,
+              "facingStar": 5
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "fengshui-skill-golden-bazhai-house-qian",
+    "attribution": "voidforall/fengshui.skill tests/golden/bazhai_house.txt（MIT）",
+    "input": {
+      "sitting": "乾",
+      "facing": "巽",
+      "ownerBirthYear": 1990,
+      "gender": "male"
+    },
+    "expect": {
+      "schools": {
+        "bazhai": {
+          "houseGua": "乾",
+          "chart.stars": {
+            "西": "生气",
+            "西南": "延年",
+            "东北": "天医",
+            "西北": "伏位",
+            "东南": "祸害",
+            "北": "六煞",
+            "东": "五鬼",
+            "南": "绝命"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mingua_f",
+    "attribution": "voidforall/fengshui.skill tests/golden/mingua_f.txt（MIT）",
+    "input": {
+      "sitting": "子",
+      "facing": "午",
+      "ownerBirthYear": 1990,
+      "ownerBirthMonth": 6,
+      "ownerBirthDay": 1,
+      "gender": "female"
+    },
+    "expect": {
+      "schools": {
+        "bazhai": {
+          "mingGua": "艮",
+          "chart.mingGuaStars": {
+            "西南": "生气",
+            "西": "延年",
+            "西北": "天医",
+            "东北": "伏位",
+            "南": "祸害",
+            "东": "六煞",
+            "北": "五鬼",
+            "东南": "绝命"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mingua_jan",
+    "attribution": "voidforall/fengshui.skill tests/golden/mingua_jan.txt（MIT）",
+    "input": {
+      "sitting": "子",
+      "facing": "午",
+      "ownerBirthYear": 1990,
+      "ownerBirthMonth": 1,
+      "ownerBirthDay": 20,
+      "gender": "female"
+    },
+    "expect": {
+      "schools": {
+        "bazhai": {
+          "mingGua": "巽",
+          "chart.mingGuaStars": {
+            "北": "生气",
+            "东": "延年",
+            "南": "天医",
+            "东南": "伏位",
+            "西北": "祸害",
+            "西": "六煞",
+            "西南": "五鬼",
+            "东北": "绝命"
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "mingua_year",
+    "attribution": "voidforall/fengshui.skill tests/golden/mingua_year.txt（MIT）",
+    "input": {
+      "sitting": "子",
+      "facing": "午",
+      "ownerBirthYear": 1986,
+      "gender": "male"
+    },
+    "expect": {
+      "schools": {
+        "bazhai": {
+          "mingGua": "坤",
+          "chart.mingGuaStars": {
+            "东北": "生气",
+            "西北": "延年",
+            "西": "天医",
+            "西南": "伏位",
+            "东": "祸害",
+            "南": "六煞",
+            "东南": "五鬼",
+            "北": "绝命"
+          }
+        }
+      }
+    }
+  }
+]

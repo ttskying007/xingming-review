@@ -1,0 +1,54 @@
+{
+ "beforeN": "30 rounds",
+ "before": {
+  "analysisMs": {
+   "n": 30,
+   "min": 7155,
+   "p50": 9139,
+   "p95": 10974,
+   "max": 12341
+  },
+  "yin3dMs": {
+   "n": 30,
+   "min": 4157,
+   "p50": 6632,
+   "p95": 8933,
+   "max": 9615
+  },
+  "twoDMs": {
+   "n": 30,
+   "min": 794,
+   "p50": 1137,
+   "p95": 1751,
+   "max": 1765
+  }
+ },
+ "afterN": "9 ok / 10 (round1 2D not drawn)",
+ "after": {
+  "analysisMs": {
+   "n": 9,
+   "min": 7231,
+   "p50": 7433,
+   "p95": 10580,
+   "max": 10580
+  },
+  "yin3dMs": {
+   "n": 9,
+   "min": 4313,
+   "p50": 4570,
+   "p95": 4977,
+   "max": 4977
+  },
+  "twoDMs": {
+   "n": 9,
+   "min": 635,
+   "p50": 835,
+   "p95": 1057,
+   "max": 1057
+  }
+ },
+ "slim": {
+  "responseBytesBefore": 1789132,
+  "responseBytesAfter": 896591
+ }
+}

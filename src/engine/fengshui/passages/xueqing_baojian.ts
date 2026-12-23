@@ -1,0 +1,257 @@
+/**
+ * 《穴情宝鉴》— 传统穴法专题经典
+ *
+ * 穴法专题典籍，详论窝钳乳突四体及各种穴情判断方法。
+ * 原文来源：民间流通堪舆汇编
+ * 章节划分依内容段落。
+ */
+import { FengshuiPassage } from './types';
+
+const source = '穴情宝鉴';
+
+export const xueqingBaojianPassages: FengshuiPassage[] = [
+  // ── 穴法总论 ──
+  {
+    id: 'XQBJ_001',
+    text: '穴者，山水相交，阴阳融结之所。非形之谓穴，气之谓穴也。有形无气，谓之假穴；有气无形，谓之隐穴。',
+    source,
+    chapter: '穴法总论',
+    sourceVerification: 'paraphrased',
+    keywords: ['穴', '山水相交', '阴阳融结', '真假'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_002',
+    text: '点穴之要，在于乘生气。生气者，阴阳交泰之气也。阴来阳受，阳来阴受，方得生气。',
+    source,
+    chapter: '穴法总论',
+    sourceVerification: 'paraphrased',
+    keywords: ['乘生气', '阴阳交泰', '阴来阳受'],
+    school: 'yanggong',
+    rule: {
+      dimension: 'xue',
+      condition: { type: 'feature_match', features: ['yin_yang_exchange'] },
+      effect: { scoreDelta: 7, confidence: 0.85, aspect: '阴阳交泰乘生气', recommendation: '点穴之要在于乘生气，阴来阳受阳来阴受方得生气' },
+      applicableTo: ['yin'],
+    },
+  },
+  // ── 四体穴法·窝穴 ──
+  {
+    id: 'XQBJ_003',
+    text: '窝穴者，穴场如釜底，中央微凹，四周微高。窝中要有微突，如釜底之有泡。窝深则气聚，窝浅则气散。',
+    source,
+    chapter: '窝穴',
+    sourceVerification: 'paraphrased',
+    keywords: ['窝穴', '釜底', '微凹', '微突'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_004',
+    text: '窝穴之要，在于窝中有乳突。无乳突则为空窝，空窝无气，不可用也。',
+    source,
+    chapter: '窝穴',
+    sourceVerification: 'paraphrased',
+    keywords: ['窝穴', '乳突', '空窝'],
+    school: 'yanggong',
+  },
+  // ── 四体穴法·钳穴 ──
+  {
+    id: 'XQBJ_005',
+    text: '钳穴者，穴场如虎口，左右两臂环抱，中间微凹。钳中要有微乳，如口中之有舌。',
+    source,
+    chapter: '钳穴',
+    sourceVerification: 'paraphrased',
+    keywords: ['钳穴', '虎口', '环抱', '微乳'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_006',
+    text: '钳穴忌钳口太深，深则气不聚。又忌钳口太直，直则气不蓄。要弯而有情，深而得度。',
+    source,
+    chapter: '钳穴',
+    sourceVerification: 'paraphrased',
+    keywords: ['钳穴', '太深', '太直', '得度'],
+    school: 'yanggong',
+  },
+  // ── 四体穴法·乳穴 ──
+  {
+    id: 'XQBJ_007',
+    text: '乳穴者，穴星垂乳而下，如人之悬胆。乳要肥润饱满，不可瘦削干枯。',
+    source,
+    chapter: '乳穴',
+    sourceVerification: 'paraphrased',
+    keywords: ['乳穴', '悬胆', '肥润', '饱满'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_008',
+    text: '乳穴要点在乳头，不可点在乳腰。乳头则乘生气，乳腰则犯冷气。',
+    source,
+    chapter: '乳穴',
+    sourceVerification: 'paraphrased',
+    keywords: ['乳头', '乳腰', '生气', '冷气'],
+    school: 'yanggong',
+  },
+  // ── 四体穴法·突穴 ──
+  {
+    id: 'XQBJ_009',
+    text: '突穴者，穴场中央微突，如覆盆之状。突要圆净秀嫩，不可粗顽尖利。',
+    source,
+    chapter: '突穴',
+    sourceVerification: 'paraphrased',
+    keywords: ['突穴', '覆盆', '圆净', '秀嫩'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_010',
+    text: '突穴之要，在于突中有窝。无窝则为孤突，孤突无蓄，不可用也。',
+    source,
+    chapter: '突穴',
+    sourceVerification: 'paraphrased',
+    keywords: ['突穴', '孤突', '有窝'],
+    school: 'yanggong',
+  },
+  // ── 穴情判断 ──
+  {
+    id: 'XQBJ_011',
+    text: '辨穴真假，须看太极晕。穴场有太极晕现者，方为真穴。晕如虹霓之色，隐隐现于穴中。',
+    source,
+    chapter: '穴情判断',
+    sourceVerification: 'paraphrased',
+    keywords: ['太极晕', '真穴', '虹霓'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_012',
+    text: '真穴必有五色土，红黄为上，白次之，青黑又次之。土色纯正，纹理分明，方见真气。',
+    source,
+    chapter: '穴情判断',
+    sourceVerification: 'paraphrased',
+    keywords: ['五色土', '红黄', '土色', '真气'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_013',
+    text: '穴场要暖，不要风吹。藏风聚气，方为吉穴。风吹则气散，水劫则气泄。',
+    source,
+    chapter: '穴情判断',
+    sourceVerification: 'paraphrased',
+    keywords: ['藏风聚气', '吉穴', '风吹', '气散'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_014',
+    text: '穴之有小明堂，如人之有唇口。唇口微茫交合，方见穴情之真。',
+    source,
+    chapter: '穴情判断',
+    sourceVerification: 'paraphrased',
+    keywords: ['小明堂', '唇口', '微茫', '穴情'],
+    school: 'yanggong',
+  },
+  // ── 特殊穴法 ──
+  {
+    id: 'XQBJ_015',
+    text: '怪穴者，形虽怪异，气实融结。如骑龙穴、斩关穴、悬乳穴、石穴等，须别具眼力方能辨识。',
+    source,
+    chapter: '特殊穴法',
+    sourceVerification: 'paraphrased',
+    keywords: ['怪穴', '骑龙', '斩关', '悬乳'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_016',
+    text: '平洋之穴，以水为证。水绕处即龙绕处，水聚处即气聚处。高一寸为山，低一寸为水。',
+    source,
+    chapter: '特殊穴法',
+    sourceVerification: 'paraphrased',
+    keywords: ['平洋穴', '水证', '高一寸', '低一寸'],
+    school: 'yanggong',
+    // B1472：平洋以水为证——水缠玄武+水聚双 token OR（水绕即龙绕、水聚即气聚）
+    rule: { dimension: 'water', condition: { type: 'feature_match', features: ['water_wrapping', 'water_gathering'] }, effect: { scoreDelta: 3, confidence: 0.7, aspect: '平洋水证', recommendation: '平洋之穴以水为证：水绕处即龙绕处，水聚处即气聚处（穴情宝鉴·特殊穴法）' }, applicableTo: ['yin'] },
+  },
+  {
+    id: 'XQBJ_017',
+    text: '骑龙穴者，龙脉正行，忽然开窝结穴。须截其正脉而葬，如骑在龙脊之上。',
+    source,
+    chapter: '特殊穴法',
+    sourceVerification: 'paraphrased',
+    keywords: ['骑龙穴', '龙脊', '正脉', '开窝'],
+    school: 'yanggong',
+  },
+  // ── 穴法口诀 ──
+  {
+    id: 'XQBJ_018',
+    text: '寻龙容易点穴难，山川岂无美形峦。若非明师亲指点，枉费心机看百山。',
+    source,
+    chapter: '穴法口诀',
+    sourceVerification: 'paraphrased',
+    keywords: ['点穴难', '明师', '形峦'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_019',
+    text: '穴上要有盖，穴下要有唇。盖以聚气，唇以止水。盖唇全备，穴情自明。',
+    source,
+    chapter: '穴法口诀',
+    sourceVerification: 'paraphrased',
+    keywords: ['盖', '唇', '聚气', '止水'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_020',
+    text: '穴之左右要有贴身砂，如人之有手足。手足全备，方能护持穴场。',
+    source,
+    chapter: '穴法口诀',
+    sourceVerification: 'paraphrased',
+    keywords: ['贴身砂', '手足', '护持'],
+    school: 'yanggong',
+  },
+  // ── 穴法总结 ──
+  {
+    id: 'XQBJ_021',
+    text: '穴情之要，一言以蔽之，惟乘生气。生气的然何处，窝钳乳突中求之。',
+    source,
+    chapter: '穴法总结',
+    sourceVerification: 'paraphrased',
+    keywords: ['乘生气', '窝钳乳突', '穴情'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_022',
+    text: '真穴必有真龙，真龙必有真砂。真砂必有真水，真水必有明堂。五者全备，方为大地。',
+    source,
+    chapter: '穴法总结',
+    sourceVerification: 'paraphrased',
+    keywords: ['真穴', '真龙', '真砂', '真水', '明堂'],
+    school: 'yanggong',
+    // B1456 覆盖深化：五者全备方为大地——明堂在场 token（terrain_features 实产）为穴情之验
+    rule: { dimension: 'xue', condition: { type: 'feature_match', features: ['mingtang_present'] }, effect: { scoreDelta: 3, confidence: 0.7, aspect: '五者全备', recommendation: '真穴真龙真砂真水明堂，五者全备方为大地；明堂现则穴情真（穴情宝鉴·穴法总结）' }, applicableTo: ['yin'] },
+  },
+  {
+    id: 'XQBJ_023',
+    text: '形局虽美，不乘生气，终为花假之穴。乘得生气，虽形局平常，亦能发福。',
+    source,
+    chapter: '穴法总结',
+    sourceVerification: 'paraphrased',
+    keywords: ['形局', '生气', '花假穴', '发福'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_024',
+    text: '穴情宝鉴之要义，在于辨别穴之真假。真穴有情有气，假穴有形无神。学者须细心体察，方得其妙。',
+    source,
+    chapter: '穴法总结',
+    sourceVerification: 'inferred',
+    keywords: ['穴情宝鉴', '真假', '形神', '体察'],
+    school: 'yanggong',
+  },
+  {
+    id: 'XQBJ_025',
+    text: '一个山头下十坟，一坟富贵九坟贫。共山共向共流水，只看穴情真不真。',
+    source,
+    chapter: '穴法总结',
+    sourceVerification: 'paraphrased',
+    keywords: ['穴情', '真假', '富贵', '共山共向'],
+    school: 'yanggong',
+  },
+];

@@ -1,0 +1,236 @@
+/**
+ * 《玉函经》（地理玉函经）— 传为无极子（明末清初）
+ *
+ * 玄空理气综合经典，论述平洋水龙与山龙理论，为蒋大鸿之师所传。
+ * 原文来源：民间流通本及方格子 (vocus.cc) 介绍
+ * 章节划分依内容段落
+ */
+import { FengshuiPassage } from './types';
+
+const source = '玉函经';
+const sourceUrl = 'https://vocus.cc/article/692c1713fd897800015a9e50';
+
+export const yuhanJingPassages: FengshuiPassage[] = [
+  // ── 总论 ──
+  {
+    id: 'YHJ_001',
+    text: '地理之道，阴阳而已。阴阳之理，元运而已。元运之妙，挨星而已。',
+    source,
+    chapter: '总论',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['阴阳', '元运', '挨星'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_002',
+    text: '先天之卦为体，后天之卦为用。体用合一，方得地理之全。',
+    source,
+    chapter: '总论',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['先天', '后天', '体用'],
+    school: 'xuankong',
+  },
+  // ── 山龙篇 ──
+  {
+    id: 'YHJ_003',
+    text: '山龙以来脉为根本，以过峡为束气，以入首为穴星。三者全备，方可点穴。',
+    source,
+    chapter: '山龙',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['山龙', '来脉', '过峡', '入首'],
+    school: 'xuankong',
+    // B1464 覆盖深化：过峡为束气——蜂腰鹤膝 token（实产）为山龙束气之验
+    rule: { dimension: 'dragon', condition: { type: 'feature_match', features: ['wasp_waist_pass'] }, effect: { scoreDelta: 3, confidence: 0.7, aspect: '过峡束气', recommendation: '山龙以来脉为根本，以过峡为束气，以入首为穴星，三者全备方可点穴（玉函经·山龙）' }, applicableTo: ['yin'] },
+  },
+  {
+    id: 'YHJ_004',
+    text: '山龙之水，以界脉为止，以合襟为会，以朝案为收。水不上堂，气不融结。',
+    source,
+    chapter: '山龙',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['山龙', '界脉', '合襟', '朝案'],
+    school: 'xuankong',
+    // B1476：水不上堂气不融结——明堂水 produced token（界脉合襟朝案）正向
+    rule: { dimension: 'water', condition: { type: 'feature_match', features: ['mingtang_water'] }, effect: { scoreDelta: 3, confidence: 0.7, aspect: '水融明堂', recommendation: '山龙之水以界脉为止，以合襟为会，以朝案为收；水不上堂气不融结（玉函经）' }, applicableTo: ['yin'] },
+  },
+  {
+    id: 'YHJ_005',
+    text: '山龙认气，须从祖山发脉处追寻，一节一节看过峡束气，至入首穴星，方定穴之所在。',
+    source,
+    chapter: '山龙',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['祖山', '发脉', '束气', '穴星'],
+    school: 'xuankong',
+    // B1508：山龙认气过峡束气至入首定穴——过峡紧 derived token 正向
+    rule: { dimension: 'dragon', condition: { type: 'feature_match', features: ['guoxia_tight'] }, effect: { scoreDelta: 2, confidence: 0.7, aspect: '过峡束气', recommendation: '山龙认气：从祖山发脉一节一节看过峡束气，至入首穴星定穴（玉函经）' }, applicableTo: ['yin'] },
+  },
+  // ── 水龙篇 ──
+  {
+    id: 'YHJ_006',
+    text: '平洋之地，以水为龙。水行则龙行，水止则龙止。水聚则气聚，水散则气散。',
+    source,
+    chapter: '水龙',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['平洋', '水龙', '水行龙行'],
+    school: 'xuankong',
+    rule: {
+      dimension: 'water',
+      condition: { type: 'feature_match', features: ['water_gathering_hall'] },
+      effect: { scoreDelta: 7, confidence: 0.8, aspect: '平洋水聚气聚', recommendation: '平洋之地以水为龙，水聚则气聚水散则气散' },
+      applicableTo: ['yin', 'yang'],
+    },
+  },
+  {
+    id: 'YHJ_007',
+    text: '水龙之法，以大江大河为祖，以溪涧沟渠为脉，以池塘湖泊为结。',
+    source,
+    chapter: '水龙',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['水龙', '大江', '溪涧', '池塘'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_008',
+    text: '平洋认气，须从水口追寻，看水从何来，向何去，交会于何处，方知气之聚散。',
+    source,
+    chapter: '水龙',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['平洋', '水口', '交会', '气聚散'],
+    school: 'xuankong',
+    // B1476：平洋从水口追寻气之聚散——水口关锁 produced token 正向
+    rule: { dimension: 'water', condition: { type: 'feature_match', features: ['water_gate_locked'] }, effect: { scoreDelta: 3, confidence: 0.7, aspect: '水口寻气', recommendation: '平洋认气须从水口追寻：看水从何来向何去，交会于何处，方知气之聚散（玉函经·水龙认气）' }, applicableTo: ['yin'] },
+  },
+  {
+    id: 'YHJ_009',
+    text: '水龙与山龙，体虽不同，理则一致。山以起伏为龙，水以曲折为龙。',
+    source,
+    chapter: '水龙',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['水龙', '山龙', '起伏', '曲折'],
+    school: 'xuankong',
+    // B1489：水以曲折为龙——来水弯曲 produced token 正向（山以起伏为龙由 dragon 维度 DLBZ_008 承接）
+    rule: { dimension: 'water', condition: { type: 'feature_match', features: ['water_curved_incoming'] }, effect: { scoreDelta: 3, confidence: 0.7, aspect: '水曲折为龙', recommendation: '水龙与山龙体虽不同理则一致：山以起伏为龙，水以曲折为龙（玉函经）' }, applicableTo: ['yin'] },
+  },
+  // ── 元运篇 ──
+  {
+    id: 'YHJ_010',
+    text: '三元九运，天地之气运也。上元一白二黑三碧，中元四绿五黄六白，下元七赤八白九紫。',
+    source,
+    chapter: '元运',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['三元九运', '九星', '上中下元'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_011',
+    text: '运之兴衰，关乎地气之盛衰。得运之山向，虽形局稍逊，亦可发福。失运之山向，虽形局完美，亦难久长。',
+    source,
+    chapter: '元运',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['运', '得运', '失运', '山向'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_012',
+    text: '审金龙者，审当运之星也。当运之星到山到向，即为金龙动，主大发。',
+    source,
+    chapter: '元运',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['金龙', '当运', '到山到向'],
+    school: 'xuankong',
+  },
+  // ── 挨星篇 ──
+  {
+    id: 'YHJ_013',
+    text: '挨星之法，以运盘为基，山星顺逆，向星顺逆，各依阴阳而定。',
+    source,
+    chapter: '挨星',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['挨星', '运盘', '山星', '向星'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_014',
+    text: '山管人丁水管财。山星旺于坐山，则人丁兴旺。向星旺于朝向，则财源广进。',
+    source,
+    chapter: '挨星',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['山管人丁', '水管财', '旺'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_015',
+    text: '城门者，水口之要枢也。城门一诀最为良，识得五星城门诀，立宅安坟定吉昌。',
+    source,
+    chapter: '城门',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['城门', '水口', '五星'],
+    school: 'xuankong',
+  },
+  // ── 卦理篇 ──
+  {
+    id: 'YHJ_016',
+    text: '玄空三大卦，父母卦、天卦、地卦也。三卦合一，方得玄空之妙。',
+    source,
+    chapter: '卦理',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['三大卦', '父母卦', '天卦', '地卦'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_017',
+    text: '先后天八卦互用，先天为体以定其位，后天为用以行其气。体用兼备，地理之道尽矣。',
+    source,
+    chapter: '卦理',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['先后天', '八卦', '体用兼备'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_018',
+    text: '水口城门，须合先天卦气，又须合后天方位。先天后天不合，则城门不真。',
+    source,
+    chapter: '卦理',
+    sourceUrl,
+    sourceVerification: 'inferred',
+    keywords: ['水口', '城门', '先天后天'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_019',
+    text: '替卦者，卦之代用也。当正卦不可用时，以替卦代之，此玄空之秘法也。',
+    source,
+    chapter: '卦理',
+    sourceUrl,
+    sourceVerification: 'paraphrased',
+    keywords: ['替卦', '代用', '秘法'],
+    school: 'xuankong',
+  },
+  {
+    id: 'YHJ_020',
+    text: '地理玉函之秘，在于元运挨星。元运明则知兴衰，挨星通则辨吉凶。此理至精至微，非口诀传授不能明。',
+    source,
+    chapter: '总论',
+    sourceUrl,
+    sourceVerification: 'inferred',
+    keywords: ['玉函', '元运挨星', '口诀'],
+    school: 'xuankong',
+  },
+];

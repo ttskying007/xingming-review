@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life Kline Terminal</title>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&family=Noto+Serif+SC:wght@400;700&display=swap');
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #050505;
+        color: #e4e4e7;
+        overflow: hidden;
+      }
+      
+      .font-mono { font-family: 'JetBrains Mono', monospace; }
+      .font-serif { font-family: 'Noto Serif SC', serif; }
+
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 10px; }
+      ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+      .prose blockquote { font-style: italic; border-left-width: 4px; padding-left: 1.5rem; quotes: none; }
+      .prose h1, .prose h2, .prose h3 { letter-spacing: -0.02em; margin-top: 2em !important; margin-bottom: 1em !important; }
+      .prose p { margin-bottom: 1.5em; text-align: justify; }
+      
+      .scanline {
+        width: 100%; height: 100px; z-index: 99;
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(79, 70, 229, 0.05) 50%, rgba(0, 0, 0, 0) 100%);
+        opacity: 0.1; position: absolute; bottom: 100%;
+        animation: scanline 10s linear infinite; pointer-events: none;
+      }
+
+      @keyframes scanline { 0% { bottom: 100%; } 100% { bottom: -100px; } }
+    </style>
+  </head>
+  <body>
+    <div class="scanline"></div>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  </body>
+</html>

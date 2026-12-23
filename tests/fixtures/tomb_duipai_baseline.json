@@ -1,0 +1,393 @@
+{
+ "summary": {
+  "cases": 41,
+  "layer1": {
+   "hits": 20,
+   "total": 40,
+   "medianDeg": 39.2
+  },
+  "layer2": {
+   "hits": 24,
+   "total": 41,
+   "medianDeg": 32
+  },
+  "hitDeg": 38,
+  "facingSources": {
+   "dragon": 19,
+   "aspect": 3,
+   "mingtang": 18,
+   "mountain": 1
+  }
+ },
+ "rows": [
+  {
+   "id": "qinshihuang",
+   "name": "秦始皇陵",
+   "truth": 182,
+   "layer1": 341,
+   "err1": 20.9,
+   "layer2": 352,
+   "err2": 10
+  },
+  {
+   "id": "hanmaoling",
+   "name": "汉茂陵",
+   "truth": 172,
+   "layer1": 14,
+   "err1": 22,
+   "layer2": 329,
+   "err2": 23
+  },
+  {
+   "id": "hanyangling",
+   "name": "汉阳陵",
+   "truth": 179,
+   "layer1": 171,
+   "err1": 7.6,
+   "layer2": 161,
+   "err2": 18
+  },
+  {
+   "id": "hanchanglin",
+   "name": "汉长陵",
+   "truth": 167,
+   "layer1": 65,
+   "err1": 77.8,
+   "layer2": 154,
+   "err2": 13
+  },
+  {
+   "id": "hananling",
+   "name": "汉安陵",
+   "truth": 166,
+   "layer1": 125,
+   "err1": 41.1,
+   "layer2": 343,
+   "err2": 3
+  },
+  {
+   "id": "hanpingling",
+   "name": "汉平陵",
+   "truth": 171,
+   "layer1": 184,
+   "err1": 13.1,
+   "layer2": 288,
+   "err2": 63
+  },
+  {
+   "id": "handuling",
+   "name": "汉杜陵",
+   "truth": 180,
+   "layer1": 253,
+   "err1": 73.5,
+   "layer2": 296,
+   "err2": 64
+  },
+  {
+   "id": "hanweiling",
+   "name": "汉渭陵",
+   "truth": 179,
+   "layer1": 194,
+   "err1": 15,
+   "layer2": 226,
+   "err2": 47
+  },
+  {
+   "id": "hanyanling",
+   "name": "汉延陵",
+   "truth": 170,
+   "layer1": 97,
+   "err1": 72.9,
+   "layer2": 228,
+   "err2": 58
+  },
+  {
+   "id": "hanyiling",
+   "name": "汉义陵",
+   "truth": 180,
+   "layer1": 67,
+   "err1": 67.2,
+   "layer2": 264,
+   "err2": 84
+  },
+  {
+   "id": "hankangling",
+   "name": "汉康陵",
+   "truth": 180,
+   "layer1": 107,
+   "err1": 73,
+   "layer2": 148,
+   "err2": 32
+  },
+  {
+   "id": "tangqianling",
+   "name": "唐乾陵",
+   "truth": 354,
+   "layer1": 330,
+   "err1": 24.3,
+   "layer2": 72,
+   "err2": 78
+  },
+  {
+   "id": "tangzhaoling",
+   "name": "唐昭陵",
+   "truth": 190,
+   "layer1": 176,
+   "err1": 14.2,
+   "layer2": 209,
+   "err2": 19
+  },
+  {
+   "id": "songyongchang",
+   "name": "宋永昌陵",
+   "truth": 183,
+   "layer1": 15,
+   "err1": 12.4,
+   "layer2": 12,
+   "err2": 9
+  },
+  {
+   "id": "songyongxi",
+   "name": "宋永熙陵",
+   "truth": 185,
+   "layer1": 302,
+   "err1": 62.8,
+   "layer2": 32,
+   "err2": 27
+  },
+  {
+   "id": "songyongding",
+   "name": "宋永定陵",
+   "truth": 184,
+   "layer1": 301,
+   "err1": 62.7,
+   "layer2": 94,
+   "err2": 90
+  },
+  {
+   "id": "songyongzhao",
+   "name": "宋永昭陵",
+   "truth": 184,
+   "layer1": 45,
+   "err1": 41,
+   "layer2": 255,
+   "err2": 71
+  },
+  {
+   "id": "songyonghou",
+   "name": "宋永厚陵",
+   "truth": 184,
+   "layer1": 313,
+   "err1": 50.8,
+   "layer2": 342,
+   "err2": 22
+  },
+  {
+   "id": "songyongyu",
+   "name": "宋永裕陵",
+   "truth": 183,
+   "layer1": 330,
+   "err1": 32.7,
+   "layer2": 310,
+   "err2": 53
+  },
+  {
+   "id": "songyongtai",
+   "name": "宋永泰陵",
+   "truth": 180,
+   "layer1": 322,
+   "err1": 37.9,
+   "layer2": 346,
+   "err2": 14
+  },
+  {
+   "id": "mingxiaoling",
+   "name": "明孝陵",
+   "truth": 0,
+   "layer1": 181,
+   "err1": 1.2,
+   "layer2": 190,
+   "err2": 10
+  },
+  {
+   "id": "mingchanglin",
+   "name": "明长陵",
+   "truth": 6,
+   "layer1": 232,
+   "err1": 46.1,
+   "layer2": 167,
+   "err2": 19
+  },
+  {
+   "id": "mingdingling",
+   "name": "明定陵",
+   "truth": 299,
+   "layer1": 212,
+   "err1": 86.8,
+   "layer2": 156,
+   "err2": 37
+  },
+  {
+   "id": "mingxianling",
+   "name": "明献陵",
+   "truth": 16,
+   "layer1": 205,
+   "err1": 9.1,
+   "layer2": 258,
+   "err2": 62
+  },
+  {
+   "id": "mingjingling",
+   "name": "明景陵",
+   "truth": 51,
+   "layer1": 73,
+   "err1": 22.3,
+   "layer2": 259,
+   "err2": 28
+  },
+  {
+   "id": "mingyuling",
+   "name": "明裕陵",
+   "truth": 17,
+   "layer1": 221,
+   "err1": 23.6,
+   "layer2": 225,
+   "err2": 28
+  },
+  {
+   "id": "mingmaoling",
+   "name": "明茂陵",
+   "truth": 11,
+   "layer1": 53,
+   "err1": 42.1,
+   "layer2": 128,
+   "err2": 63
+  },
+  {
+   "id": "mingtailing",
+   "name": "明泰陵",
+   "truth": 346,
+   "layer1": 90,
+   "err1": 76,
+   "layer2": 259,
+   "err2": 87
+  },
+  {
+   "id": "mingkangling",
+   "name": "明康陵",
+   "truth": 292,
+   "layer1": 57,
+   "err1": 54.8,
+   "layer2": 122,
+   "err2": 10
+  },
+  {
+   "id": "mingyongling",
+   "name": "明永陵",
+   "truth": 50,
+   "layer1": 236,
+   "err1": 5.7,
+   "layer2": 24,
+   "err2": 26
+  },
+  {
+   "id": "mingzhaoling",
+   "name": "明昭陵",
+   "truth": 320,
+   "layer1": 124,
+   "err1": 16.3,
+   "layer2": 176,
+   "err2": 36
+  },
+  {
+   "id": "mingqingling",
+   "name": "明庆陵",
+   "truth": 14,
+   "layer1": 216,
+   "err1": 21.5,
+   "layer2": 121,
+   "err2": 73
+  },
+  {
+   "id": "mingdeling",
+   "name": "明德陵",
+   "truth": 84,
+   "layer1": 321,
+   "err1": 56.9,
+   "layer2": 331,
+   "err2": 67
+  },
+  {
+   "id": "mingsiling",
+   "name": "明思陵",
+   "truth": 358,
+   "layer1": 55,
+   "err1": 57,
+   "layer2": 191,
+   "err2": 13
+  },
+  {
+   "id": "qingxiaoling",
+   "name": "清东陵·孝陵",
+   "truth": 334,
+   "layer1": 179,
+   "err1": 24.7,
+   "layer2": 156,
+   "err2": 2
+  },
+  {
+   "id": "qingtaoling",
+   "name": "清西陵·泰陵",
+   "truth": 347,
+   "layer1": 180,
+   "err1": 13,
+   "layer2": 336,
+   "err2": 11
+  },
+  {
+   "id": "qingzhaoling_shenyang",
+   "name": "清昭陵（沈阳北陵）",
+   "truth": 357,
+   "layer1": 167,
+   "err1": 10,
+   "layer2": 101,
+   "err2": 76
+  },
+  {
+   "id": "qingfuling",
+   "name": "清福陵（沈阳东陵）",
+   "truth": 344,
+   "layer1": 23,
+   "err1": 39.2,
+   "layer2": 315,
+   "err2": 29
+  },
+  {
+   "id": "qiaoling",
+   "name": "桥陵",
+   "truth": 356,
+   "layer1": 115,
+   "err1": 60.8,
+   "layer2": 101,
+   "err2": 75
+  },
+  {
+   "id": "xianling",
+   "name": "显陵",
+   "truth": 31,
+   "layer1": null,
+   "err1": null,
+   "layer2": 66,
+   "err2": 35
+  },
+  {
+   "id": "zhuling",
+   "name": "明祖陵",
+   "truth": 2,
+   "layer1": 84,
+   "err1": 82.2,
+   "layer2": 90,
+   "err2": 88
+  }
+ ]
+}

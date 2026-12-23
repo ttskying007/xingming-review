@@ -1,0 +1,8 @@
+{
+  "note": "B4919：开封平原（34.797,114.307，2km，DEM 133x133@25m）实测基线 —— 验证台账 L66392「平原龙脉 0 条」是否仍成立",
+  "at": "2026-11-23",
+  "input": { "latitude": 34.797, "longitude": 114.307, "radiusKm": 2, "schools": ["xingshi"] },
+  "dem": { "width": 133, "height": 133, "resolution": 25, "reliefM": 22.6 },
+  "observed": { "veins": 6, "main": 1, "branch": 5, "terrainType": "flat", "water": 7, "bestPoints": 5 },
+  "conclusion": "平原已有微高地辅助脉（B3385/B3392 的兜底生效）⇒ 台账 L66392「0 条」已过期"
+}

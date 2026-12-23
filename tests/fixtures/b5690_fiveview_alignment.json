@@ -1,0 +1,44 @@
+{
+ "alignment": {
+  "target": {
+   "lat": 34.44656486486487,
+   "lng": 109.23733062529182,
+   "source": "bestPoints[0].coordinates"
+  },
+  "views": {
+   "2d": {
+    "x": 696,
+    "y": 410,
+    "inside": true,
+    "mapSize": [
+     1392,
+     819
+    ],
+    "markerAt": true
+   },
+   "3d": {
+    "x": 538,
+    "y": 294,
+    "inside": true
+   },
+   "3d-dragon": {
+    "x": 725,
+    "y": 266,
+    "inside": true
+   },
+   "cesium3d": {
+    "x": 696,
+    "y": 412,
+    "inside": true
+   }
+  }
+ },
+ "checks": {
+  "ok2d": true,
+  "okSat": true,
+  "ok3d": true,
+  "okDragon": true,
+  "okCesium": true,
+  "okAlignment": true
+ }
+}

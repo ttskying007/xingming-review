@@ -1,0 +1,100 @@
+/**
+ * R7 报告排版主题（在线报告页与打印共用）
+ * 衬线标题 + 正文 11pt + 章节编号 + 图表编号 + 留白节奏。
+ * 通过 .report-v2 作用域挂载，避免污染全局面板样式。
+ * ink（水墨）/ modern（现代）双主题通过 .report-v2.theme-ink / .theme-modern 切换。
+ */
+
+.report-v2 {
+  --rv-accent: #3a3226;
+  --rv-rule: #8a7a5c;
+  --rv-heading: #2a2318;
+  --rv-bg: #fbf8f1;
+  --rv-text: #2c2a24;
+
+  background: var(--rv-bg);
+  color: var(--rv-text);
+  font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+  font-size: 11pt;
+  line-height: 1.75;
+  counter-reset: rv-chapter rv-figure;
+}
+
+.report-v2.theme-modern {
+  --rv-accent: #0f4c81;
+  --rv-rule: #c9d6e3;
+  --rv-heading: #12314e;
+  --rv-bg: #ffffff;
+  --rv-text: #1f2733;
+}
+
+.report-v2 h1,
+.report-v2 h2,
+.report-v2 h3 {
+  font-family: "Cinzel", "Noto Serif SC", serif;
+  color: var(--rv-heading);
+  font-weight: 600;
+}
+
+.report-v2 h1 { font-size: 26pt; letter-spacing: 0.04em; margin: 0.6em 0; }
+
+/* 章节自动编号：第 N 章 */
+.report-v2 .rv-section { counter-increment: rv-chapter; page-break-before: always; }
+.report-v2 .rv-section:first-of-type { page-break-before: auto; }
+.report-v2 .rv-section > h2 {
+  font-size: 17pt;
+  border-bottom: 2px solid var(--rv-rule);
+  padding-bottom: 6px;
+  margin: 2.2em 0 1em;
+}
+.report-v2 .rv-section > h2::before {
+  content: "第 " counter(rv-chapter) " 章　";
+  color: var(--rv-accent);
+}
+
+.report-v2 h3 { font-size: 13pt; color: var(--rv-accent); margin: 1.4em 0 0.6em; }
+
+.report-v2 p { margin: 0.6em 0; text-align: justify; }
+
+/* 图表自动编号：图 N */
+.report-v2 figure.rv-fig {
+  counter-increment: rv-figure;
+  margin: 1.2em 0;
+  text-align: center;
+  page-break-inside: avoid;
+}
+.report-v2 figure.rv-fig img {
+  max-width: 100%;
+  border: 1px solid var(--rv-rule);
+}
+.report-v2 figure.rv-fig figcaption {
+  font-size: 9pt;
+  color: var(--rv-accent);
+  margin-top: 6px;
+}
+.report-v2 figure.rv-fig figcaption::before {
+  content: "图 " counter(rv-figure) "　";
+}
+
+/* 表格 */
+.report-v2 table { width: 100%; border-collapse: collapse; margin: 1em 0; font-size: 10pt; }
+.report-v2 th,
+.report-v2 td { border: 1px solid var(--rv-rule); padding: 6px 8px; text-align: left; }
+.report-v2 th { background: rgba(from var(--rv-rule) r g b / 0.25); }
+
+/* 封面 / 目录 */
+.report-v2 .rv-cover { text-align: center; padding: 120px 0 80px; page-break-after: always; }
+.report-v2 .rv-toc { page-break-after: always; }
+.report-v2 .rv-toc ol { list-style: none; padding: 0; counter-reset: rv-toc; }
+.report-v2 .rv-toc li {
+  counter-increment: rv-toc;
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--rv-rule);
+}
+.report-v2 .rv-toc li::before { content: counter(rv-toc) ". "; color: var(--rv-accent); }
+
+/* 打印分页 */
+@media print {
+  .report-v2 { background: #fff; }
+  @page { size: A4; margin: 18mm 16mm; }
+}
